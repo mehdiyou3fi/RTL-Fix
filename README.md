@@ -1,14 +1,14 @@
 # RTL Fix
 
-A Chrome Extension that enables RTL support on websites such as:
+A modular Chrome extension for enabling RTL support across websites.
 
-- DeepSeek
-- ChatGPT
-- Gemini
-- Claude
-- Grok
+## Features
 
-The project is designed to be modular and easily extensible.
+- Modular architecture
+- Persistent ON/OFF state
+- Multi-site support
+- Easy to extend
 
-Status:
-🚧 In Development
+## Status
+
+🚧 Under Development
