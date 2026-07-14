@@ -1,21 +1,50 @@
 /**
- * ----------------------------------------
- * RTL Fix Extension
- * ----------------------------------------
- *
+ * ==========================================================
+ * RTL Fix
+ * ----------------------------------------------------------
  * File:
- * background.js
+ * config.js
  *
  * Description:
- * Background Service Worker
+ * Central configuration file for the extension.
+ *
+ * Every supported website must be registered here.
  *
  * Version:
  * 1.0.0
- *
- * Author:
- * Your Name
- *
- * ----------------------------------------
+ * ==========================================================
  */
 
 "use strict";
+
+/**
+ * List of supported websites.
+ *
+ * Key:
+ *      hostname
+ *
+ * Value:
+ *      profile configuration
+ */
+const SUPPORTED_SITES = {
+
+    "chat.deepseek.com": {
+
+        name: "DeepSeek",
+
+        profile: "deepseek",
+
+        enabled: true
+
+    }
+
+};
+
+/**
+ * Default Extension Settings
+ */
+const DEFAULT_SETTINGS = {
+
+    enabled: true
+
+};
