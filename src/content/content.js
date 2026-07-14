@@ -1,21 +1,19 @@
 /**
- * ----------------------------------------
- * RTL Fix Extension
- * ----------------------------------------
- *
- * File:
- * background.js
- *
- * Description:
- * Background Service Worker
- *
- * Version:
- * 1.0.0
- *
- * Author:
- * Your Name
- *
- * ----------------------------------------
+ * ==========================================================
+ * RTL Fix
+ * Content Script
+ * ==========================================================
  */
 
 "use strict";
+
+console.log("[RTL Fix] Content script loaded.");
+
+/**
+ * Listen for messages from background.js
+ */
+chrome.runtime.onMessage.addListener((message) => {
+
+    console.log("[RTL Fix] Message received:", message);
+
+});

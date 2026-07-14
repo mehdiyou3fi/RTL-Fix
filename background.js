@@ -1,27 +1,10 @@
-/**
- * ==========================================================
- * RTL Fix
- * ----------------------------------------------------------
- * File:
- * background.js
- *
- * Description:
- * Background Service Worker
- * Handles extension state (ON / OFF)
- *
- * Version:
- * 1.0.0
- * ==========================================================
- */
-
 "use strict";
 
 const EXTENSION_STATE_KEY = "extensionEnabled";
 
-/**
- * Runs once when the extension is installed.
- */
 chrome.runtime.onInstalled.addListener(async () => {
+
+    console.log("[RTL Fix] Extension installed.");
 
     const currentState = await chrome.storage.local.get(EXTENSION_STATE_KEY);
 
@@ -31,15 +14,15 @@ chrome.runtime.onInstalled.addListener(async () => {
             [EXTENSION_STATE_KEY]: true
         });
 
+        console.log("[RTL Fix] Default state initialized.");
+
     }
 
 });
 
-
-/**
- * Toggle extension state when the toolbar icon is clicked.
- */
 chrome.action.onClicked.addListener(async (tab) => {
+
+    console.log("[RTL Fix] Toolbar icon clicked.");
 
     const current = await chrome.storage.local.get(EXTENSION_STATE_KEY);
 
@@ -48,6 +31,8 @@ chrome.action.onClicked.addListener(async (tab) => {
     await chrome.storage.local.set({
         [EXTENSION_STATE_KEY]: enabled
     });
+
+    console.log("[RTL Fix] Extension enabled:", enabled);
 
     chrome.tabs.sendMessage(tab.id, {
         type: "EXTENSION_STATE_CHANGED",

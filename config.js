@@ -26,7 +26,7 @@
  * Value:
  *      profile configuration
  */
-const SUPPORTED_SITES = {
+export const SUPPORTED_SITES = {
 
     "chat.deepseek.com": {
 

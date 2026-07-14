@@ -1,0 +1,52 @@
+{
+    "manifest_version": 3,
+
+    "name": "RTL Fix",
+
+    "description": "Universal RTL support for websites.",
+
+    "version": "0.1.0",
+
+    "minimum_chrome_version": "114",
+
+    "permissions": [
+        "storage",
+        "activeTab"
+    ],
+
+    "host_permissions": [
+        "https://chat.deepseek.com/*"
+    ],
+
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+
+    "content_scripts": [
+        {
+            "matches": [
+                "https://chat.deepseek.com/*"
+            ],
+            "js": [
+                "src/content/content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "src/profiles/*.css"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ],
+
+    "action": {
+        "default_title": "RTL Fix"
+    }
+}
