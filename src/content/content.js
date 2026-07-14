@@ -7,17 +7,22 @@
  *
  * Description:
  * Handles messages and RTL style injection.
+ * Restores RTL state after page refresh.
+ *
+ * Version:
+ * 1.1.0
  * ==========================================================
  */
 
 "use strict";
 
-console.log("[RTL Fix] Content script loaded.");
-
+const EXTENSION_STATE_KEY = "extensionEnabled";
 const STYLE_ID = "rtl-fix-style";
 
+console.log("[RTL Fix] Content script loaded.");
+
 /**
- * Inject RTL style.
+ * Inject RTL styles.
  */
 function injectStyle() {
 
@@ -44,7 +49,7 @@ function injectStyle() {
 }
 
 /**
- * Remove RTL style.
+ * Remove RTL styles.
  */
 function removeStyle() {
 
@@ -61,7 +66,35 @@ function removeStyle() {
 }
 
 /**
- * Listen for messages.
+ * Apply extension state.
+ */
+function applyExtensionState(enabled) {
+
+    if (enabled) {
+        injectStyle();
+    } else {
+        removeStyle();
+    }
+
+}
+
+/**
+ * Restore saved state.
+ */
+async function restoreExtensionState() {
+
+    const state = await chrome.storage.local.get(EXTENSION_STATE_KEY);
+
+    const enabled = state[EXTENSION_STATE_KEY] ?? true;
+
+    console.log("[RTL Fix] Restored state:", enabled);
+
+    applyExtensionState(enabled);
+
+}
+
+/**
+ * Listen for background messages.
  */
 chrome.runtime.onMessage.addListener((message) => {
 
@@ -71,10 +104,11 @@ chrome.runtime.onMessage.addListener((message) => {
         return;
     }
 
-    if (message.enabled) {
-        injectStyle();
-    } else {
-        removeStyle();
-    }
+    applyExtensionState(message.enabled);
 
 });
+
+/**
+ * Initialize content script.
+ */
+restoreExtensionState();
