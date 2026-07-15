@@ -6,58 +6,53 @@
  * styleLoader.js
  *
  * Description:
- * Handles RTL style injection and removal.
+ * Loads and removes CSS profiles.
+ *
+ * Version:
+ * 1.0.0
  * ==========================================================
  */
 
 "use strict";
 
-/**
- * ID of injected style element.
- */
-const STYLE_ELEMENT_ID = "rtl-fix-style";
+const RTL_STYLE_ID = "rtl-fix-style";
 
 /**
- * Inject RTL styles.
+ * Inject CSS file.
+ *
+ * @param {string[]} cssFiles
  */
-function injectStyle() {
+async function loadStyles(cssFiles) {
 
-    // جلوگیری از تزریق چندباره
-    if (document.getElementById(STYLE_ELEMENT_ID)) {
-        return;
+    removeStyles();
+
+    for (const file of cssFiles) {
+
+        const link = document.createElement("link");
+
+        link.id = RTL_STYLE_ID + "-" + file;
+
+        link.rel = "stylesheet";
+
+        link.href = chrome.runtime.getURL(file);
+
+        document.head.appendChild(link);
+
     }
 
-    const style = document.createElement("style");
-
-    style.id = STYLE_ELEMENT_ID;
-
-    style.textContent = `
-        html,
-        body {
-            direction: rtl !important;
-            text-align: right !important;
-        }
-    `;
-
-    document.head.appendChild(style);
-
-    console.log("[RTL Fix] Style injected.");
+    console.log("[RTL Fix] Styles loaded.");
 
 }
 
 /**
- * Remove injected styles.
+ * Remove injected CSS.
  */
-function removeStyle() {
+function removeStyles() {
 
-    const style = document.getElementById(STYLE_ELEMENT_ID);
+    document
+        .querySelectorAll(`[id^="${RTL_STYLE_ID}"]`)
+        .forEach(link => link.remove());
 
-    if (!style) {
-        return;
-    }
-
-    style.remove();
-
-    console.log("[RTL Fix] Style removed.");
+    console.log("[RTL Fix] Styles removed.");
 
 }
