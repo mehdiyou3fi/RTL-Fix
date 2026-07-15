@@ -1,0 +1,19 @@
+/**
+ * ==========================================================
+ * RTL Fix
+ * DeepSeek Profile
+ * ==========================================================
+ */
+
+.ds-markdown,
+.ds-markdown--block,
+.chat-content,
+.message-content {
+
+    direction: rtl !important;
+
+    unicode-bidi: plaintext !important;
+
+    text-align: right !important;
+
+}

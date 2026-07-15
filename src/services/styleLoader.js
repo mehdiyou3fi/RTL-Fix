@@ -6,53 +6,66 @@
  * styleLoader.js
  *
  * Description:
- * Loads and removes CSS profiles.
+ * Handles RTL style injection and removal.
  *
  * Version:
- * 1.0.0
+ * 1.0.1
  * ==========================================================
  */
 
 "use strict";
 
-const RTL_STYLE_ID = "rtl-fix-style";
+const STYLE_ID = "rtl-fix-style";
 
 /**
- * Inject CSS file.
- *
- * @param {string[]} cssFiles
+ * Inject RTL styles.
  */
-async function loadStyles(cssFiles) {
+function injectStyle() {
 
-    removeStyles();
-
-    for (const file of cssFiles) {
-
-        const link = document.createElement("link");
-
-        link.id = RTL_STYLE_ID + "-" + file;
-
-        link.rel = "stylesheet";
-
-        link.href = chrome.runtime.getURL(file);
-
-        document.head.appendChild(link);
-
+    if (document.getElementById(STYLE_ID)) {
+        return;
     }
 
-    console.log("[RTL Fix] Styles loaded.");
+    const style = document.createElement("style");
+
+    style.id = STYLE_ID;
+
+    style.textContent = `
+        html,
+        body {
+            direction: rtl !important;
+            text-align: right !important;
+        }
+
+        .ds-markdown,
+        .ds-markdown--block,
+        .chat-content,
+        .message-content {
+            direction: rtl !important;
+            unicode-bidi: plaintext !important;
+            text-align: right !important;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    console.log("[RTL Fix] RTL Enabled.");
 
 }
 
 /**
- * Remove injected CSS.
+ * Remove RTL styles.
  */
-function removeStyles() {
+function removeStyle() {
 
-    document
-        .querySelectorAll(`[id^="${RTL_STYLE_ID}"]`)
-        .forEach(link => link.remove());
+    const style = document.getElementById(STYLE_ID);
 
-    console.log("[RTL Fix] Styles removed.");
+    if (style) {
+
+        style.remove();
+
+    }
+
+    console.log("[RTL Fix] RTL Disabled.");
 
 }
