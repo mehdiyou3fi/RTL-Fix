@@ -6,27 +6,27 @@
  * siteManager.js
  *
  * Description:
- * Detects current supported website.
+ * Detect current supported website.
  *
  * Version:
- * 1.0.0
+ * 1.1.0
  * ==========================================================
  */
 
 "use strict";
 
 /**
- * Returns current site profile.
+ * Returns current website profile.
  *
  * @returns {Object|null}
  */
 function getCurrentSite() {
 
-    const host = window.location.hostname;
+    const hostname = window.location.hostname;
 
     for (const site of Object.values(SITE_CONFIG)) {
 
-        if (site.hosts.includes(host)) {
+        if (site.hosts.includes(hostname)) {
 
             return site;
 

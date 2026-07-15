@@ -6,16 +6,53 @@
  * styleLoader.js
  *
  * Description:
- * Handles RTL style injection and removal.
+ * Injects and removes RTL styles.
  *
  * Version:
- * 1.0.1
+ * 1.1.0
  * ==========================================================
  */
 
 "use strict";
 
 const STYLE_ID = "rtl-fix-style";
+
+/**
+ * Build CSS from current site profile.
+ *
+ * @returns {string}
+ */
+function buildStyle() {
+
+    const site = getCurrentSite();
+
+    let css = `
+        html,
+        body {
+            direction: rtl !important;
+            text-align: right !important;
+        }
+    `;
+
+    if (!site) {
+        return css;
+    }
+
+    css += `
+
+        ${site.selectors.join(",\n")}
+
+        {
+            direction: rtl !important;
+            unicode-bidi: plaintext !important;
+            text-align: right !important;
+        }
+
+    `;
+
+    return css;
+
+}
 
 /**
  * Inject RTL styles.
@@ -30,22 +67,7 @@ function injectStyle() {
 
     style.id = STYLE_ID;
 
-    style.textContent = `
-        html,
-        body {
-            direction: rtl !important;
-            text-align: right !important;
-        }
-
-        .ds-markdown,
-        .ds-markdown--block,
-        .chat-content,
-        .message-content {
-            direction: rtl !important;
-            unicode-bidi: plaintext !important;
-            text-align: right !important;
-        }
-    `;
+    style.textContent = buildStyle();
 
     document.head.appendChild(style);
 
@@ -58,13 +80,7 @@ function injectStyle() {
  */
 function removeStyle() {
 
-    const style = document.getElementById(STYLE_ID);
-
-    if (style) {
-
-        style.remove();
-
-    }
+    document.getElementById(STYLE_ID)?.remove();
 
     console.log("[RTL Fix] RTL Disabled.");
 
