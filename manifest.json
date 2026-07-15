@@ -1,13 +1,18 @@
 {
     "manifest_version": 3,
+
     "name": "RTL Fix",
+
     "description": "Universal RTL support for websites.",
-    "version": "0.1.0",
+
+    "version": "0.2.0",
+
     "minimum_chrome_version": "114",
 
     "permissions": [
         "storage",
-        "activeTab"
+        "activeTab",
+        "tabs"
     ],
 
     "host_permissions": [
@@ -17,6 +22,14 @@
     "background": {
         "service_worker": "src/background/background.js",
         "type": "module"
+    },
+
+    "action": {
+
+        "default_title": "RTL Fix",
+
+        "default_popup": "src/popup/popup.html"
+
     },
 
     "content_scripts": [
@@ -43,9 +56,5 @@
                 "<all_urls>"
             ]
         }
-    ],
-
-    "action": {
-        "default_title": "RTL Fix"
-    }
+    ]
 }
