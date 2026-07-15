@@ -6,8 +6,7 @@
  * siteManager.js
  *
  * Description:
- * Detects the current website and checks
- * whether it is supported by the extension.
+ * Detects current supported website.
  *
  * Version:
  * 1.0.0
@@ -17,47 +16,24 @@
 "use strict";
 
 /**
- * Site Manager
+ * Returns current site profile.
+ *
+ * @returns {Object|null}
  */
-const SiteManager = {
+function getCurrentSite() {
 
-    /**
-     * Returns current hostname.
-     *
-     * Example:
-     * chat.deepseek.com
-     *
-     * @returns {string}
-     */
-    getHostname() {
+    const host = window.location.hostname;
 
-        return window.location.hostname;
+    for (const site of Object.values(SITE_CONFIG)) {
 
-    },
+        if (site.hosts.includes(host)) {
 
-    /**
-     * Returns current website configuration.
-     *
-     * @returns {object|null}
-     */
-    getSite() {
+            return site;
 
-        const hostname = this.getHostname();
-
-        return SUPPORTED_SITES[hostname] || null;
-
-    },
-
-    /**
-     * Checks whether the current website
-     * is supported.
-     *
-     * @returns {boolean}
-     */
-    isSupported() {
-
-        return this.getSite() !== null;
+        }
 
     }
 
-};
+    return null;
+
+}

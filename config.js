@@ -6,9 +6,7 @@
  * config.js
  *
  * Description:
- * Central configuration file for the extension.
- *
- * Every supported website must be registered here.
+ * Supported website profiles.
  *
  * Version:
  * 1.0.0
@@ -17,34 +15,25 @@
 
 "use strict";
 
-/**
- * List of supported websites.
- *
- * Key:
- *      hostname
- *
- * Value:
- *      profile configuration
- */
-export const SUPPORTED_SITES = {
+const SITE_CONFIG = {
 
-    "chat.deepseek.com": {
+    deepseek: {
+
+        id: "deepseek",
 
         name: "DeepSeek",
 
-        profile: "deepseek",
+        hosts: [
+            "chat.deepseek.com"
+        ],
 
-        enabled: true
+        selectors: [
+            ".ds-markdown",
+            ".ds-markdown--block",
+            ".chat-content",
+            ".message-content"
+        ]
 
     }
-
-};
-
-/**
- * Default Extension Settings
- */
-const DEFAULT_SETTINGS = {
-
-    enabled: true
 
 };
