@@ -25,7 +25,7 @@
                 "https://chat.deepseek.com/*"
             ],
             "js": [
-                "config.js",
+                "src/config/config.js",
                 "src/services/siteManager.js",
                 "src/services/styleLoader.js",
                 "src/content/content.js"
