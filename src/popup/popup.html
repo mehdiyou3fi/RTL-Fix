@@ -15,47 +15,88 @@
 
 <body>
 
-    <main class="container">
+    <main class="popup">
 
-        <header>
+        <header class="header">
 
-            <h1>RTL Fix</h1>
+            <div>
+
+                <h1>🌐 RTL Fix</h1>
+
+                <p>Universal RTL Support</p>
+
+            </div>
+
+            <span class="version">
+
+                v0.2.0
+
+            </span>
 
         </header>
 
-        <section class="status-card">
+        <div class="divider"></div>
 
-            <span class="label">
-                Status
-            </span>
+        <section class="card">
 
-            <span id="status" class="status enabled">
-                🟢 Enabled
-            </span>
+            <span class="card-title">
 
-        </section>
-
-        <section class="site-card">
-
-            <span class="label">
                 Current Site
+
             </span>
 
-            <span id="current-site">
+            <h2 id="site-name">
+
                 DeepSeek
-            </span>
+
+            </h2>
+
+            <p id="site-host">
+
+                chat.deepseek.com
+
+            </p>
 
         </section>
 
-        <button id="toggle-button">
+        <section class="card">
 
-            Disable RTL
+            <div class="status-row">
 
-        </button>
+                <div>
+
+                    <span class="card-title">
+
+                        RTL Status
+
+                    </span>
+
+                    <h2 id="status-text">
+
+                        Enabled
+
+                    </h2>
+
+                </div>
+
+                <label class="switch">
+
+                    <input
+                        id="toggle-switch"
+                        type="checkbox"
+                        checked>
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+        </section>
 
         <footer>
 
-            Version 0.2.0
+            RTL Fix • Chrome Extension
 
         </footer>
 
