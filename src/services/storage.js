@@ -1,34 +1,18 @@
 /**
  * ==========================================================
  * RTL Fix
- * ----------------------------------------------------------
- * File:
- * storage.js
- *
- * Description:
- * Provides helper functions for reading and writing
- * extension settings using chrome.storage.local.
- *
- * Version:
- * 1.0.0
+ * Storage Service
  * ==========================================================
  */
 
 "use strict";
 
-/**
- * Storage Manager
- *
- * Centralized access to chrome.storage.local
- */
-const Storage = {
+console.log("===== STORAGE LOADED =====");
 
-    /**
-     * Read a value from storage.
-     *
-     * @param {string} key
-     * @returns {Promise<any>}
-     */
+const ENABLED_SITES_KEY = "enabledSites";
+
+const RTLStorage = {
+
     async get(key) {
 
         const result = await chrome.storage.local.get(key);
@@ -37,12 +21,6 @@ const Storage = {
 
     },
 
-    /**
-     * Save a value to storage.
-     *
-     * @param {string} key
-     * @param {*} value
-     */
     async set(key, value) {
 
         await chrome.storage.local.set({
@@ -53,24 +31,40 @@ const Storage = {
 
     },
 
-    /**
-     * Remove a value.
-     *
-     * @param {string} key
-     */
-    async remove(key) {
+    async getEnabledSites() {
 
-        await chrome.storage.local.remove(key);
+        return (await this.get(ENABLED_SITES_KEY)) ?? {};
 
     },
 
-    /**
-     * Clear all extension data.
-     */
-    async clear() {
+    async isSiteEnabled(hostname) {
 
-        await chrome.storage.local.clear();
+        const sites = await this.getEnabledSites();
+
+        return sites[hostname] === true;
+
+    },
+
+    async toggleSite(hostname) {
+
+        const sites = await this.getEnabledSites();
+
+        if (sites[hostname]) {
+
+            delete sites[hostname];
+
+        } else {
+
+            sites[hostname] = true;
+
+        }
+
+        await this.set(ENABLED_SITES_KEY, sites);
+
+        return sites[hostname] === true;
 
     }
 
 };
+
+globalThis.RTLStorage = RTLStorage;

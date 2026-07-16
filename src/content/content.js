@@ -7,23 +7,18 @@
  *
  * Description:
  * Handles extension state and messages.
- * Style injection is delegated to styleLoader.js.
  *
  * Version:
- * 1.2.0
+ * 2.1.0
  * ==========================================================
  */
 
 "use strict";
 
-const EXTENSION_STATE_KEY = "extensionEnabled";
-
 console.log("[RTL Fix] Content script loaded.");
 
 /**
  * Apply extension state.
- *
- * @param {boolean} enabled
  */
 function applyExtensionState(enabled) {
 
@@ -40,34 +35,28 @@ function applyExtensionState(enabled) {
 }
 
 /**
- * Restore saved extension state.
+ * Restore current site's state.
  */
 async function restoreExtensionState() {
 
-    const state = await chrome.storage.local.get(
-        EXTENSION_STATE_KEY
-    );
+    const hostname = window.location.hostname;
 
-    const enabled = state[EXTENSION_STATE_KEY] ?? true;
+    const result = await chrome.storage.local.get("enabledSites");
 
-    console.log(
-        "[RTL Fix] Restored state:",
-        enabled
-    );
+    const sites = result.enabledSites ?? {};
+
+    const enabled = sites[hostname] === true;
+
+    console.log("[RTL Fix] Restored:", hostname, enabled);
 
     applyExtensionState(enabled);
 
 }
 
 /**
- * Listen for background messages.
+ * Listen for messages.
  */
 chrome.runtime.onMessage.addListener((message) => {
-
-    console.log(
-        "[RTL Fix] Message:",
-        message
-    );
 
     if (message.type !== "EXTENSION_STATE_CHANGED") {
         return;
@@ -78,6 +67,6 @@ chrome.runtime.onMessage.addListener((message) => {
 });
 
 /**
- * Initialize.
+ * Init.
  */
 restoreExtensionState();

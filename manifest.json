@@ -39,6 +39,7 @@
             ],
             "js": [
                 "src/config/config.js",
+                "src/services/storage.js",
                 "src/services/siteManager.js",
                 "src/services/styleLoader.js",
                 "src/content/content.js"

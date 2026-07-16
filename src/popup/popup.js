@@ -7,33 +7,24 @@
  *
  * Description:
  * Popup controller.
- *
- * Version:
- * 0.3.0
  * ==========================================================
  */
 
 "use strict";
 
-const EXTENSION_STATE_KEY = "extensionEnabled";
-
 const statusText = document.getElementById("status-text");
-
 const toggleSwitch = document.getElementById("toggle-switch");
-
 const siteName = document.getElementById("site-name");
-
 const siteHost = document.getElementById("site-host");
 
 /**
- * Return current active tab.
+ * Get active tab.
  */
 async function getCurrentTab() {
 
     const tabs = await chrome.tabs.query({
 
         active: true,
-
         currentWindow: true
 
     });
@@ -43,7 +34,7 @@ async function getCurrentTab() {
 }
 
 /**
- * Convert hostname to display name.
+ * Display name.
  */
 function getDisplayName(hostname) {
 
@@ -53,30 +44,24 @@ function getDisplayName(hostname) {
             return "🌐 DeepSeek";
 
         default:
-            return "Unknown Website";
+            return hostname;
 
     }
 
 }
 
 /**
- * Update popup UI.
+ * Refresh popup.
  */
 async function refreshPopup() {
-
-    const state = await chrome.storage.local.get(EXTENSION_STATE_KEY);
-
-    const enabled = state[EXTENSION_STATE_KEY] ?? true;
-
-    toggleSwitch.checked = enabled;
-
-    statusText.textContent = enabled
-        ? "Enabled"
-        : "Disabled";
 
     const tab = await getCurrentTab();
 
     if (!tab || !tab.url) {
+
+        statusText.textContent = "Unavailable";
+
+        toggleSwitch.checked = false;
 
         siteName.textContent = "-";
 
@@ -92,42 +77,76 @@ async function refreshPopup() {
 
     siteHost.textContent = hostname;
 
+    const result = await chrome.storage.local.get("enabledSites");
+
+    const sites = result.enabledSites ?? {};
+
+    const enabled = sites[hostname] === true;
+
+    toggleSwitch.checked = enabled;
+
+    statusText.textContent = enabled
+        ? "Enabled"
+        : "Disabled";
+
 }
 
 /**
- * Toggle extension state.
+ * Toggle.
  */
 toggleSwitch.addEventListener("change", async () => {
 
-    const enabled = toggleSwitch.checked;
-
-    await chrome.storage.local.set({
-
-        [EXTENSION_STATE_KEY]: enabled
-
-    });
-
     const tab = await getCurrentTab();
 
-    if (tab?.id) {
+    if (!tab?.id || !tab.url) {
+        return;
+    }
 
-        chrome.tabs.sendMessage(tab.id, {
+    const hostname = new URL(tab.url).hostname;
 
-            type: "EXTENSION_STATE_CHANGED",
+    const result = await chrome.storage.local.get("enabledSites");
 
-            enabled
+    const sites = result.enabledSites ?? {};
 
-        });
+    if (toggleSwitch.checked) {
+
+        sites[hostname] = true;
+
+    } else {
+
+        delete sites[hostname];
 
     }
 
-    statusText.textContent = enabled
+    await chrome.storage.local.set({
+
+        enabledSites: sites
+
+    });
+
+    try {
+
+        await chrome.tabs.sendMessage(tab.id, {
+
+            type: "EXTENSION_STATE_CHANGED",
+
+            enabled: toggleSwitch.checked
+
+        });
+
+    } catch (e) {
+
+        console.warn(e);
+
+    }
+
+    statusText.textContent = toggleSwitch.checked
         ? "Enabled"
         : "Disabled";
 
 });
 
 /**
- * Initialize popup.
+ * Init.
  */
 refreshPopup();

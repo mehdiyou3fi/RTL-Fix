@@ -1,24 +1,43 @@
 /**
  * ==========================================================
  * RTL Fix
- * Shared Constants
+ * ----------------------------------------------------------
+ * File:
+ * constants.js
+ *
+ * Description:
+ * Shared constants used across the extension.
+ *
+ * Version:
+ * 0.3.0
  * ==========================================================
  */
 
 "use strict";
 
 /**
- * Storage Keys
+ * Storage keys.
  */
 export const STORAGE_KEYS = {
-    EXTENSION_ENABLED: "extensionEnabled"
+
+    ENABLED_SITES: "enabledSites"
+
 };
 
 /**
- * Runtime Message Types
+ * Runtime message types.
  */
 export const MESSAGE_TYPES = {
-    TOGGLE_EXTENSION: "TOGGLE_EXTENSION",
-    APPLY_PROFILE: "APPLY_PROFILE",
-    REMOVE_PROFILE: "REMOVE_PROFILE"
+
+    EXTENSION_STATE_CHANGED: "EXTENSION_STATE_CHANGED"
+
+};
+
+/**
+ * Supported profiles.
+ */
+export const SITE_PROFILES = {
+
+    "chat.deepseek.com": "deepseek"
+
 };
