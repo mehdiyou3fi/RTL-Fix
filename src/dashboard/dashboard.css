@@ -317,3 +317,37 @@ body{
     background:#1d4ed8;
 
 }
+
+.website-status{
+
+    margin-top:6px;
+
+    color:#666;
+
+    font-size:13px;
+
+}
+
+.delete-button{
+
+    border:none;
+
+    background:#ef4444;
+
+    color:white;
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.delete-button:hover{
+
+    background:#dc2626;
+
+}

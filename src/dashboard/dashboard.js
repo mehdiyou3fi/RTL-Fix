@@ -45,13 +45,46 @@ async function renderWebsites() {
 
                 <strong>${site.hostname}</strong>
 
+                <div class="website-status">
+
+                    ${site.enabled ? "🟢 Enabled" : "⚪ Disabled"}
+
+                </div>
+
             </div>
+
+            <button
+                class="delete-button"
+                data-host="${site.hostname}">
+
+                Delete
+
+            </button>
 
         `;
 
         websiteList.appendChild(card);
 
     }
+
+    /**
+     * Delete buttons
+     */
+    document
+        .querySelectorAll(".delete-button")
+        .forEach(button => {
+
+            button.addEventListener("click", async () => {
+
+                const hostname = button.dataset.host;
+
+                await RTLStorage.removeWebsite(hostname);
+
+                renderWebsites();
+
+            });
+
+        });
 
 }
 
@@ -82,7 +115,9 @@ function closeModal() {
  */
 async function saveWebsite() {
 
-    const hostname = hostnameInput.value.trim().toLowerCase();
+    const hostname = hostnameInput.value
+        .trim()
+        .toLowerCase();
 
     if (!hostname) {
 
@@ -116,4 +151,7 @@ modal.addEventListener("click", (event) => {
 
 });
 
+/**
+ * Initial load.
+ */
 renderWebsites();
