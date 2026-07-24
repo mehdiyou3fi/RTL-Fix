@@ -1,7 +1,20 @@
 /**
  * ==========================================================
  * RTL Fix
- * Storage Service
+ * ----------------------------------------------------------
+ * File:
+ * storage.js
+ *
+ * Description:
+ * Centralized Storage Service
+ *
+ * Handles:
+ * - Extension settings
+ * - Enabled websites
+ * - Custom website profiles
+ *
+ * Version:
+ * 2.1.0
  * ==========================================================
  */
 
@@ -10,9 +23,13 @@
 console.log("===== STORAGE LOADED =====");
 
 const ENABLED_SITES_KEY = "enabledSites";
+const WEBSITES_KEY = "websites";
 
 const RTLStorage = {
 
+    /**
+     * Read value.
+     */
     async get(key) {
 
         const result = await chrome.storage.local.get(key);
@@ -21,6 +38,9 @@ const RTLStorage = {
 
     },
 
+    /**
+     * Save value.
+     */
     async set(key, value) {
 
         await chrome.storage.local.set({
@@ -30,6 +50,12 @@ const RTLStorage = {
         });
 
     },
+
+    /**
+     * -----------------------------------------
+     * Enabled Sites
+     * -----------------------------------------
+     */
 
     async getEnabledSites() {
 
@@ -62,6 +88,70 @@ const RTLStorage = {
         await this.set(ENABLED_SITES_KEY, sites);
 
         return sites[hostname] === true;
+
+    },
+
+    /**
+     * -----------------------------------------
+     * Website Manager
+     * -----------------------------------------
+     */
+
+    async getWebsites() {
+
+        return (await this.get(WEBSITES_KEY)) ?? [];
+
+    },
+
+    async saveWebsites(websites) {
+
+        await this.set(WEBSITES_KEY, websites);
+
+    },
+
+    async addWebsite(hostname) {
+
+        const websites = await this.getWebsites();
+
+        const exists = websites.some(
+
+            site => site.hostname === hostname
+
+        );
+
+        if (exists) {
+
+            return false;
+
+        }
+
+        websites.push({
+
+            hostname,
+
+            enabled: true,
+
+            createdAt: Date.now()
+
+        });
+
+        await this.saveWebsites(websites);
+
+        return true;
+
+    },
+
+    async removeWebsite(hostname) {
+
+        const websites = await this.getWebsites();
+
+        const filtered = websites.filter(
+
+            site => site.hostname !== hostname
+
+        );
+
+        await this.saveWebsites(filtered);
 
     }
 

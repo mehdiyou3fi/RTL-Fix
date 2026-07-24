@@ -5,7 +5,9 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>RTL Fix Dashboard</title>
 
@@ -17,33 +19,67 @@
 
     <main class="container">
 
-        <header>
+        <header class="hero">
 
-            <h1>RTL Fix Dashboard</h1>
+            <div>
 
-            <p>
-                Manage websites and extension settings.
-            </p>
+                <h1>
+
+                    🌐 RTL Fix
+
+                </h1>
+
+                <p>
+
+                    Universal RTL Manager
+
+                </p>
+
+            </div>
+
+            <span class="version">
+
+                v0.2.0
+
+            </span>
 
         </header>
+
 
         <section class="card">
 
             <div class="card-header">
 
-                <h2>Website Manager</h2>
+                <div>
+
+                    <h2>
+
+                        Website Manager
+
+                    </h2>
+
+                    <small>
+
+                        Manage websites with RTL support.
+
+                    </small>
+
+                </div>
 
                 <button id="add-site-button">
+
                     + Add Website
+
                 </button>
 
             </div>
+
 
             <div id="website-list">
 
                 <p class="empty">
 
-                    No custom websites yet.
+                    No custom websites added yet.
 
                 </p>
 
@@ -52,6 +88,57 @@
         </section>
 
     </main>
+
+
+    <!-- Modal -->
+
+    <div
+        id="modal-overlay"
+        class="modal-overlay hidden">
+
+        <div class="modal">
+
+            <h2>
+
+                Add Website
+
+            </h2>
+
+            <p>
+
+                Enter website hostname.
+
+            </p>
+
+            <input
+
+                id="hostname-input"
+
+                placeholder="chat.openai.com"
+
+                type="text">
+
+            <div class="modal-buttons">
+
+                <button id="cancel-button">
+
+                    Cancel
+
+                </button>
+
+                <button id="save-button">
+
+                    Save
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../services/storage.js"></script>
 
     <script src="dashboard.js"></script>
 
