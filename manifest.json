@@ -31,6 +31,8 @@
         "default_popup": "src/popup/popup.html"
 
     },
+    "options_page": "src/dashboard/dashboard.html",
+
 
     "content_scripts": [
         {
