@@ -1,61 +1,59 @@
 "use strict";
 
-const addButton = document.getElementById("add-site-button");
+const Dashboard = {
 
-const cancelButton = document.getElementById("cancel-button");
+    init() {
 
-const saveButton = document.getElementById("save-button");
+        const addButton = document.getElementById("add-site-button");
 
-/**
- * Initialize modules.
- */
+        const cancelButton = document.getElementById("cancel-button");
 
-DashboardModal.init();
+        const saveButton = document.getElementById("save-button");
 
-WebsiteList.init();
+        DashboardModal.init();
 
-WebsiteActions.init();
+        WebsiteList.init();
 
-/**
- * Events.
- */
+        WebsiteActions.init();
 
-addButton.addEventListener(
+        addButton.addEventListener(
 
-    "click",
+            "click",
 
-    () => DashboardModal.open()
+            () => DashboardModal.open()
 
-);
+        );
 
-cancelButton.addEventListener(
+        cancelButton.addEventListener(
 
-    "click",
+            "click",
 
-    () => DashboardModal.close()
+            () => DashboardModal.close()
 
-);
+        );
 
-saveButton.addEventListener(
+        saveButton.addEventListener(
 
-    "click",
+            "click",
 
-    () => WebsiteActions.save()
+            () => WebsiteActions.save()
 
-);
+        );
 
-DashboardModal.modal.addEventListener("click", (event) => {
+        DashboardModal.modal.addEventListener("click", (event) => {
 
-    if (event.target === DashboardModal.modal) {
+            if (event.target === DashboardModal.modal) {
 
-        DashboardModal.close();
+                DashboardModal.close();
+
+            }
+
+        });
+
+        WebsiteList.render();
 
     }
 
-});
+};
 
-/**
- * Initial render.
- */
-
-WebsiteList.render();
+Dashboard.init();
