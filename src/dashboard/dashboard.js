@@ -6,40 +6,19 @@ const cancelButton = document.getElementById("cancel-button");
 
 const saveButton = document.getElementById("save-button");
 
-const hostnameInput = document.getElementById("hostname-input");
-
 /**
- * Save website.
- */
-async function saveWebsite() {
-
-    const hostname = hostnameInput.value
-        .trim()
-        .toLowerCase();
-
-    if (!hostname) {
-
-        hostnameInput.focus();
-
-        return;
-
-    }
-
-    await RTLStorage.addWebsite(hostname);
-
-    DashboardModal.close();
-
-    WebsiteList.render();
-
-}
-
-/**
- * Initialize.
+ * Initialize modules.
  */
 
 DashboardModal.init();
 
 WebsiteList.init();
+
+WebsiteActions.init();
+
+/**
+ * Events.
+ */
 
 addButton.addEventListener(
 
@@ -61,7 +40,7 @@ saveButton.addEventListener(
 
     "click",
 
-    saveWebsite
+    () => WebsiteActions.save()
 
 );
 
@@ -74,5 +53,9 @@ DashboardModal.modal.addEventListener("click", (event) => {
     }
 
 });
+
+/**
+ * Initial render.
+ */
 
 WebsiteList.render();
