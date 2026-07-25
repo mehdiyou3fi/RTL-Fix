@@ -7,34 +7,42 @@
 
 "use strict";
 
+/**
+ * Built-in profiles
+ */
+const BUILTIN_PROFILES = {
+
+    "chat.deepseek.com": DeepSeekProfile
+
+};
+
+/**
+ * Get current website profile.
+ */
 async function getCurrentSite() {
 
     const hostname = window.location.hostname;
 
     /*
-     * Built-in websites
+     * Built-in profile
      */
+    if (BUILTIN_PROFILES[hostname]) {
 
-    for (const site of Object.values(SITE_CONFIG)) {
+        return {
 
-        if (site.hosts.includes(hostname)) {
+            hostname,
 
-            return {
+            builtin: true,
 
-                type: "builtin",
+            profile: BUILTIN_PROFILES[hostname]
 
-                ...site
-
-            };
-
-        }
+        };
 
     }
 
     /*
      * Custom websites
      */
-
     const websites = await RTLStorage.getWebsites();
 
     const customSite = websites.find(
@@ -43,24 +51,20 @@ async function getCurrentSite() {
 
     );
 
-    if (customSite) {
+    if (!customSite) {
 
-        return {
-
-            type: "custom",
-
-            hostname,
-
-            selectors: [
-
-                "body"
-
-            ]
-
-        };
+        return null;
 
     }
 
-    return null;
+    return {
+
+        hostname,
+
+        builtin: false,
+
+        profile: BasicProfile
+
+    };
 
 }
