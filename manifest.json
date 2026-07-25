@@ -16,7 +16,7 @@
     ],
 
     "host_permissions": [
-        "https://chat.deepseek.com/*"
+        "<all_urls>"
     ],
 
     "background": {
@@ -25,25 +25,28 @@
     },
 
     "action": {
-
         "default_title": "RTL Fix",
-
         "default_popup": "src/popup/popup.html"
-
     },
-    "options_page": "src/dashboard/dashboard.html",
 
+    "options_page": "src/dashboard/dashboard.html",
 
     "content_scripts": [
         {
             "matches": [
-                "https://chat.deepseek.com/*"
+                "<all_urls>"
             ],
             "js": [
                 "src/config/config.js",
+
                 "src/services/storage.js",
+
+                "src/profiles/basicProfile.js",
+                "src/profiles/deepseekProfile.js",
+
                 "src/services/siteManager.js",
                 "src/services/styleLoader.js",
+
                 "src/content/content.js"
             ],
             "run_at": "document_idle"

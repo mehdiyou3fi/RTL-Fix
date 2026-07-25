@@ -1,36 +1,63 @@
 /**
  * ==========================================================
  * RTL Fix
- * ----------------------------------------------------------
- * File:
- * siteManager.js
- *
- * Description:
- * Detect current supported website.
- *
- * Version:
- * 1.1.0
+ * Site Manager
  * ==========================================================
  */
 
 "use strict";
 
-/**
- * Returns current website profile.
- *
- * @returns {Object|null}
- */
-function getCurrentSite() {
+async function getCurrentSite() {
 
     const hostname = window.location.hostname;
+
+    /*
+     * Built-in websites
+     */
 
     for (const site of Object.values(SITE_CONFIG)) {
 
         if (site.hosts.includes(hostname)) {
 
-            return site;
+            return {
+
+                type: "builtin",
+
+                ...site
+
+            };
 
         }
+
+    }
+
+    /*
+     * Custom websites
+     */
+
+    const websites = await RTLStorage.getWebsites();
+
+    const customSite = websites.find(
+
+        site => site.hostname === hostname
+
+    );
+
+    if (customSite) {
+
+        return {
+
+            type: "custom",
+
+            hostname,
+
+            selectors: [
+
+                "body"
+
+            ]
+
+        };
 
     }
 

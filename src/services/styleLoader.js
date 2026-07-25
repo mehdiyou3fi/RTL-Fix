@@ -1,87 +1,62 @@
-/**
- * ==========================================================
- * RTL Fix
- * ----------------------------------------------------------
- * File:
- * styleLoader.js
- *
- * Description:
- * Injects and removes RTL styles.
- *
- * Version:
- * 1.1.0
- * ==========================================================
- */
-
 "use strict";
 
 const STYLE_ID = "rtl-fix-style";
 
-/**
- * Build CSS from current site profile.
- *
- * @returns {string}
- */
-function buildStyle() {
+async function buildStyle() {
 
-    const site = getCurrentSite();
+    const site = await getCurrentSite();
 
     let css = `
-        html,
-        body {
-            direction: rtl !important;
-            text-align: right !important;
-        }
-    `;
+html,
+body{
+direction:rtl!important;
+text-align:right!important;
+}
+`;
 
-    if (!site) {
-        return css;
+    if (
+        site &&
+        Array.isArray(site.selectors)
+    ) {
+
+        css += `
+
+${site.selectors.join(",")}
+
+{
+direction:rtl!important;
+text-align:right!important;
+unicode-bidi:plaintext!important;
+}
+
+`;
+
     }
-
-    css += `
-
-        ${site.selectors.join(",\n")}
-
-        {
-            direction: rtl !important;
-            unicode-bidi: plaintext !important;
-            text-align: right !important;
-        }
-
-    `;
 
     return css;
 
 }
 
-/**
- * Inject RTL styles.
- */
-function injectStyle() {
+async function injectStyle() {
 
-    if (document.getElementById(STYLE_ID)) {
-        return;
+    let style = document.getElementById(STYLE_ID);
+
+    if (!style) {
+
+        style = document.createElement("style");
+
+        style.id = STYLE_ID;
+
+        document.head.appendChild(style);
+
     }
 
-    const style = document.createElement("style");
-
-    style.id = STYLE_ID;
-
-    style.textContent = buildStyle();
-
-    document.head.appendChild(style);
-
-    console.log("[RTL Fix] RTL Enabled.");
+    style.textContent = await buildStyle();
 
 }
 
-/**
- * Remove RTL styles.
- */
 function removeStyle() {
 
     document.getElementById(STYLE_ID)?.remove();
-
-    console.log("[RTL Fix] RTL Disabled.");
 
 }
