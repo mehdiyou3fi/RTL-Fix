@@ -8,15 +8,6 @@
 "use strict";
 
 /**
- * Built-in profiles
- */
-const BUILTIN_PROFILES = {
-
-    "chat.deepseek.com": DeepSeekProfile
-
-};
-
-/**
  * Get current website profile.
  */
 async function getCurrentSite() {
@@ -26,7 +17,11 @@ async function getCurrentSite() {
     /*
      * Built-in profile
      */
-    const builtinProfile = BUILTIN_PROFILES[hostname];
+    const builtinProfile = ProfileRegistry.get(
+
+        hostname
+
+    );
 
     if (builtinProfile) {
 

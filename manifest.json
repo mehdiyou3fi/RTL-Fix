@@ -37,12 +37,12 @@
                 "<all_urls>"
             ],
             "js": [
-                "src/config/config.js",
-
                 "src/services/storage.js",
 
                 "src/profiles/basicProfile.js",
                 "src/profiles/deepseekProfile.js",
+
+                "src/services/profileRegistry.js",
 
                 "src/services/siteManager.js",
                 "src/services/styleLoader.js",
