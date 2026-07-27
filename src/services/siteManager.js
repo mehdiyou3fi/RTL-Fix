@@ -26,7 +26,9 @@ async function getCurrentSite() {
     /*
      * Built-in profile
      */
-    if (BUILTIN_PROFILES[hostname]) {
+    const builtinProfile = BUILTIN_PROFILES[hostname];
+
+    if (builtinProfile) {
 
         return {
 
@@ -34,7 +36,7 @@ async function getCurrentSite() {
 
             builtin: true,
 
-            profile: BUILTIN_PROFILES[hostname]
+            profile: builtinProfile
 
         };
 
@@ -68,3 +70,5 @@ async function getCurrentSite() {
     };
 
 }
+
+globalThis.getCurrentSite = getCurrentSite;
