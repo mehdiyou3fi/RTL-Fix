@@ -13,13 +13,7 @@ const ProfileRegistry = {
 
     register(hostname, profile) {
 
-        this.profiles.set(
-
-            hostname,
-
-            profile
-
-        );
+        this.profiles.set(hostname, profile);
 
     },
 
@@ -48,5 +42,7 @@ const ProfileRegistry = {
     }
 
 };
+
+Object.freeze(ProfileRegistry);
 
 globalThis.ProfileRegistry = ProfileRegistry;
