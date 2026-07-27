@@ -12,4 +12,6 @@ const BasicProfile = {
 
 };
 
+Object.freeze(BasicProfile);
+
 globalThis.BasicProfile = BasicProfile;
