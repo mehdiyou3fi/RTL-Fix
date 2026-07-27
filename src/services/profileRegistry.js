@@ -23,6 +23,12 @@ const ProfileRegistry = {
 
     },
 
+    unregister(hostname) {
+
+        this.profiles.delete(hostname);
+
+    },
+
     get(hostname) {
 
         return this.profiles.get(hostname) ?? null;
@@ -32,6 +38,12 @@ const ProfileRegistry = {
     has(hostname) {
 
         return this.profiles.has(hostname);
+
+    },
+
+    all() {
+
+        return [...this.profiles.entries()];
 
     }
 
