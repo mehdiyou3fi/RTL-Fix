@@ -1,15 +1,3 @@
-/**
- * ==========================================================
- * RTL Fix
- * ----------------------------------------------------------
- * File:
- * popup.js
- *
- * Description:
- * Popup controller.
- * ==========================================================
- */
-
 "use strict";
 
 const statusText = document.getElementById("status-text");
@@ -77,11 +65,7 @@ async function refreshPopup() {
 
     siteHost.textContent = hostname;
 
-    const result = await chrome.storage.local.get("enabledSites");
-
-    const sites = result.enabledSites ?? {};
-
-    const enabled = sites[hostname] === true;
+    const enabled = await RTLStorage.isSiteEnabled(hostname);
 
     toggleSwitch.checked = enabled;
 
@@ -99,44 +83,40 @@ toggleSwitch.addEventListener("change", async () => {
     const tab = await getCurrentTab();
 
     if (!tab?.id || !tab.url) {
+
         return;
+
     }
 
     const hostname = new URL(tab.url).hostname;
 
-    const result = await chrome.storage.local.get("enabledSites");
+    await RTLStorage.setSiteEnabled(
 
-    const sites = result.enabledSites ?? {};
+        hostname,
 
-    if (toggleSwitch.checked) {
+        toggleSwitch.checked
 
-        sites[hostname] = true;
-
-    } else {
-
-        delete sites[hostname];
-
-    }
-
-    await chrome.storage.local.set({
-
-        enabledSites: sites
-
-    });
+    );
 
     try {
 
-        await chrome.tabs.sendMessage(tab.id, {
+        await chrome.tabs.sendMessage(
 
-            type: "EXTENSION_STATE_CHANGED",
+            tab.id,
 
-            enabled: toggleSwitch.checked
+            {
 
-        });
+                type: "EXTENSION_STATE_CHANGED",
 
-    } catch (e) {
+                enabled: toggleSwitch.checked
 
-        console.warn(e);
+            }
+
+        );
+
+    } catch (error) {
+
+        console.warn("[RTL Fix]", error);
 
     }
 

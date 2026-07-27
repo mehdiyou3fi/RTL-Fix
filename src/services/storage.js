@@ -1,23 +1,3 @@
-/**
- * ==========================================================
- * RTL Fix
- * ----------------------------------------------------------
- * File:
- * storage.js
- *
- * Description:
- * Centralized Storage Service
- *
- * Handles:
- * - Extension settings
- * - Enabled websites
- * - Custom website profiles
- *
- * Version:
- * 2.1.0
- * ==========================================================
- */
-
 "use strict";
 
 console.log("===== STORAGE LOADED =====");
@@ -27,9 +7,6 @@ const WEBSITES_KEY = "websites";
 
 const RTLStorage = {
 
-    /**
-     * Read value.
-     */
     async get(key) {
 
         const result = await chrome.storage.local.get(key);
@@ -38,9 +15,6 @@ const RTLStorage = {
 
     },
 
-    /**
-     * Save value.
-     */
     async set(key, value) {
 
         await chrome.storage.local.set({
@@ -51,11 +25,11 @@ const RTLStorage = {
 
     },
 
-    /**
-     * -----------------------------------------
-     * Enabled Sites
-     * -----------------------------------------
-     */
+    /*
+    ==========================================
+    Enabled Sites
+    ==========================================
+    */
 
     async getEnabledSites() {
 
@@ -71,31 +45,51 @@ const RTLStorage = {
 
     },
 
-    async toggleSite(hostname) {
+    async setSiteEnabled(hostname, enabled) {
 
         const sites = await this.getEnabledSites();
 
-        if (sites[hostname]) {
-
-            delete sites[hostname];
-
-        } else {
+        if (enabled) {
 
             sites[hostname] = true;
 
+        } else {
+
+            delete sites[hostname];
+
         }
 
-        await this.set(ENABLED_SITES_KEY, sites);
+        await this.set(
 
-        return sites[hostname] === true;
+            ENABLED_SITES_KEY,
+
+            sites
+
+        );
 
     },
 
-    /**
-     * -----------------------------------------
-     * Website Manager
-     * -----------------------------------------
-     */
+    async toggleSite(hostname) {
+
+        const enabled = !(await this.isSiteEnabled(hostname));
+
+        await this.setSiteEnabled(
+
+            hostname,
+
+            enabled
+
+        );
+
+        return enabled;
+
+    },
+
+    /*
+    ==========================================
+    Website Manager
+    ==========================================
+    */
 
     async getWebsites() {
 
@@ -105,7 +99,13 @@ const RTLStorage = {
 
     async saveWebsites(websites) {
 
-        await this.set(WEBSITES_KEY, websites);
+        await this.set(
+
+            WEBSITES_KEY,
+
+            websites
+
+        );
 
     },
 
@@ -135,7 +135,11 @@ const RTLStorage = {
 
         });
 
-        await this.saveWebsites(websites);
+        await this.saveWebsites(
+
+            websites
+
+        );
 
         return true;
 
@@ -145,13 +149,15 @@ const RTLStorage = {
 
         const websites = await this.getWebsites();
 
-        const filtered = websites.filter(
+        await this.saveWebsites(
 
-            site => site.hostname !== hostname
+            websites.filter(
+
+                site => site.hostname !== hostname
+
+            )
 
         );
-
-        await this.saveWebsites(filtered);
 
     }
 
