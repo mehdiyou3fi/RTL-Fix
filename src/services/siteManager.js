@@ -1,39 +1,70 @@
 /**
  * ==========================================================
  * RTL Fix
- * ----------------------------------------------------------
- * File:
- * siteManager.js
- *
- * Description:
- * Detect current supported website.
- *
- * Version:
- * 1.1.0
+ * Site Manager
  * ==========================================================
  */
 
 "use strict";
 
 /**
- * Returns current website profile.
- *
- * @returns {Object|null}
+ * Built-in profiles
  */
-function getCurrentSite() {
+const BUILTIN_PROFILES = {
+
+    "chat.deepseek.com": DeepSeekProfile
+
+};
+
+/**
+ * Get current website profile.
+ */
+async function getCurrentSite() {
 
     const hostname = window.location.hostname;
 
-    for (const site of Object.values(SITE_CONFIG)) {
+    /*
+     * Built-in profile
+     */
+    if (BUILTIN_PROFILES[hostname]) {
 
-        if (site.hosts.includes(hostname)) {
+        return {
 
-            return site;
+            hostname,
 
-        }
+            builtin: true,
+
+            profile: BUILTIN_PROFILES[hostname]
+
+        };
 
     }
 
-    return null;
+    /*
+     * Custom websites
+     */
+    const websites = await RTLStorage.getWebsites();
+
+    const customSite = websites.find(
+
+        site => site.hostname === hostname
+
+    );
+
+    if (!customSite) {
+
+        return null;
+
+    }
+
+    return {
+
+        hostname,
+
+        builtin: false,
+
+        profile: BasicProfile
+
+    };
 
 }

@@ -1,15 +1,7 @@
 /**
  * ==========================================================
  * RTL Fix
- * ----------------------------------------------------------
- * File:
- * styleLoader.js
- *
- * Description:
- * Injects and removes RTL styles.
- *
- * Version:
- * 1.1.0
+ * Style Loader
  * ==========================================================
  */
 
@@ -18,65 +10,88 @@
 const STYLE_ID = "rtl-fix-style";
 
 /**
- * Build CSS from current site profile.
- *
- * @returns {string}
+ * Build CSS from profile.
  */
-function buildStyle() {
+async function buildStyle() {
 
-    const site = getCurrentSite();
+    const site = await getCurrentSite();
 
     let css = `
-        html,
-        body {
-            direction: rtl !important;
-            text-align: right !important;
-        }
-    `;
+html,
+body{
+direction:rtl!important;
+text-align:right!important;
+}
+`;
 
     if (!site) {
+
         return css;
+
     }
 
-    css += `
+    const profile = site.profile;
 
-        ${site.selectors.join(",\n")}
+    if (!profile) {
 
-        {
-            direction: rtl !important;
-            unicode-bidi: plaintext !important;
-            text-align: right !important;
-        }
+        return css;
 
-    `;
+    }
+
+    if (
+        Array.isArray(profile.selectors) &&
+        profile.selectors.length > 0
+    ) {
+
+        css += `
+
+${profile.selectors.join(",")}
+
+{
+direction:rtl!important;
+text-align:right!important;
+unicode-bidi:plaintext!important;
+}
+
+`;
+
+    }
+
+    if (profile.css) {
+
+        css += "\n" + profile.css;
+
+    }
 
     return css;
 
 }
 
 /**
- * Inject RTL styles.
+ * Inject style.
  */
-function injectStyle() {
+async function injectStyle() {
 
-    if (document.getElementById(STYLE_ID)) {
-        return;
+    let style = document.getElementById(STYLE_ID);
+
+    if (!style) {
+
+        style = document.createElement("style");
+
+        style.id = STYLE_ID;
+
+        document.head.appendChild(style);
+
     }
 
-    const style = document.createElement("style");
-
-    style.id = STYLE_ID;
-
-    style.textContent = buildStyle();
-
-    document.head.appendChild(style);
+    style.textContent = await buildStyle();
 
     console.log("[RTL Fix] RTL Enabled.");
 
 }
 
 /**
- * Remove RTL styles.
+ * Remove style.
  */
 function removeStyle() {
 
