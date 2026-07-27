@@ -12,4 +12,12 @@ const DeepSeekProfile = {
 
 };
 
+ProfileRegistry.register(
+
+    "chat.deepseek.com",
+
+    DeepSeekProfile
+
+);
+
 globalThis.DeepSeekProfile = DeepSeekProfile;

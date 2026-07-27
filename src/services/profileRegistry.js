@@ -49,18 +49,4 @@ const ProfileRegistry = {
 
 };
 
-/*
-==========================================
-Built-in Profiles
-==========================================
-*/
-
-ProfileRegistry.register(
-
-    "chat.deepseek.com",
-
-    DeepSeekProfile
-
-);
-
 globalThis.ProfileRegistry = ProfileRegistry;
