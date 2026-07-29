@@ -12,13 +12,31 @@ const WebsiteList = {
 
     async render() {
 
-        const websites = await RTLStorage.getWebsites();
+        let websites = await RTLStorage.getWebsites();
+
+        const searchInput = document.getElementById("search-input");
+
+        const keyword = searchInput
+            ? searchInput.value.trim().toLowerCase()
+            : "";
+
+        if (keyword) {
+
+            websites = websites.filter(site =>
+
+                site.hostname
+                    .toLowerCase()
+                    .includes(keyword)
+
+            );
+
+        }
 
         if (websites.length === 0) {
 
             this.container.innerHTML = `
                 <p class="empty">
-                    No custom websites added yet.
+                    No matching websites found.
                 </p>
             `;
 
@@ -50,7 +68,7 @@ const WebsiteList = {
 
                 </div>
 
-                <div style="display:flex;gap:10px;">
+                <div class="website-actions">
 
                     <button
                         class="toggle-button"

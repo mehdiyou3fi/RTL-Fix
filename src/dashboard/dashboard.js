@@ -10,6 +10,8 @@ const Dashboard = {
 
         const saveButton = document.getElementById("save-button");
 
+        const searchInput = document.getElementById("search-input");
+
         DashboardModal.init();
 
         WebsiteList.init();
@@ -37,6 +39,14 @@ const Dashboard = {
             "click",
 
             () => WebsiteActions.save()
+
+        );
+
+        searchInput.addEventListener(
+
+            "input",
+
+            () => WebsiteList.render()
 
         );
 
