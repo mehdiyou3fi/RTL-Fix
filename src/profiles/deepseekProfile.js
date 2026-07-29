@@ -14,12 +14,4 @@ const DeepSeekProfile = {
 
 Object.freeze(DeepSeekProfile);
 
-ProfileRegistry.register(
-
-    "chat.deepseek.com",
-
-    DeepSeekProfile
-
-);
-
 globalThis.DeepSeekProfile = DeepSeekProfile;

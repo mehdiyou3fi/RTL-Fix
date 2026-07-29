@@ -40,10 +40,10 @@
                 "src/services/storage.js",
 
                 "src/services/profileRegistry.js",
-                
+
                 "src/profiles/basicProfile.js",
                 "src/profiles/deepseekProfile.js",
-
+                "src/profiles/index.js",
 
                 "src/services/siteManager.js",
                 "src/services/styleLoader.js",
