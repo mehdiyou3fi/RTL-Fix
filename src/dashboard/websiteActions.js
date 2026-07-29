@@ -1,32 +1,45 @@
 "use strict";
 
+const HOSTNAME_REGEX =
+/^(?!:\/\/)([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
+
 const WebsiteActions = {
 
     input: null,
 
     init() {
 
-        this.input = document.getElementById("hostname-input");
+        this.input =
+            document.getElementById("hostname-input");
 
     },
 
     async save() {
 
-        const hostname = this.input.value
+        let hostname = this.input.value
             .trim()
             .toLowerCase();
 
-        if (!hostname) {
+        hostname = hostname
+            .replace(/^https?:\/\//, "")
+            .replace(/\/.*$/, "");
+
+        if (!HOSTNAME_REGEX.test(hostname)) {
 
             this.input.focus();
+
+            this.input.select();
 
             return;
 
         }
 
-        const added = await RTLStorage.addWebsite(hostname);
+        const added =
+            await RTLStorage.addWebsite(hostname);
 
         if (!added) {
+
+            this.input.focus();
 
             this.input.select();
 
