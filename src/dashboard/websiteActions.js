@@ -7,10 +7,15 @@ const WebsiteActions = {
 
     input: null,
 
+    editing: null,
+
     init() {
 
         this.input =
             document.getElementById("hostname-input");
+
+        this.editing =
+            document.getElementById("editing-hostname");
 
     },
 
@@ -34,16 +39,98 @@ const WebsiteActions = {
 
         }
 
-        const added =
-            await RTLStorage.addWebsite(hostname);
+        const oldHostname = this.editing.value;
 
-        if (!added) {
+        /*
+        ==========================
+        Edit Website
+        ==========================
+        */
 
-            this.input.focus();
+        if (oldHostname) {
 
-            this.input.select();
+            const websites =
+                await RTLStorage.getWebsites();
 
-            return;
+            if (
+
+                websites.some(
+
+                    site =>
+
+                        site.hostname === hostname &&
+
+                        site.hostname !== oldHostname
+
+                )
+
+            ) {
+
+                this.input.focus();
+
+                this.input.select();
+
+                return;
+
+            }
+
+            for (const site of websites) {
+
+                if (site.hostname === oldHostname) {
+
+                    site.hostname = hostname;
+
+                }
+
+            }
+
+            await RTLStorage.saveWebsites(websites);
+
+            const enabled =
+                await RTLStorage.isSiteEnabled(oldHostname);
+
+            await RTLStorage.setSiteEnabled(
+
+                oldHostname,
+
+                false
+
+            );
+
+            if (enabled) {
+
+                await RTLStorage.setSiteEnabled(
+
+                    hostname,
+
+                    true
+
+                );
+
+            }
+
+        }
+
+        /*
+        ==========================
+        Add Website
+        ==========================
+        */
+
+        else {
+
+            const added =
+                await RTLStorage.addWebsite(hostname);
+
+            if (!added) {
+
+                this.input.focus();
+
+                this.input.select();
+
+                return;
+
+            }
 
         }
 

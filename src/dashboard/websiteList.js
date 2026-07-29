@@ -61,6 +61,14 @@ const WebsiteList = {
                     </button>
 
                     <button
+                        class="edit-button"
+                        data-host="${site.hostname}">
+
+                        Edit
+
+                    </button>
+
+                    <button
                         class="delete-button"
                         data-host="${site.hostname}">
 
@@ -113,6 +121,22 @@ const WebsiteList = {
                     );
 
                     this.render();
+
+                });
+
+            });
+
+        document
+            .querySelectorAll(".edit-button")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    DashboardModal.openEdit(
+
+                        button.dataset.host
+
+                    );
 
                 });
 
