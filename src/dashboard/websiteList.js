@@ -30,6 +30,8 @@ const WebsiteList = {
 
         for (const site of websites) {
 
+            const enabled = await RTLStorage.isSiteEnabled(site.hostname);
+
             const card = document.createElement("div");
 
             card.className = "website-card";
@@ -42,19 +44,31 @@ const WebsiteList = {
 
                     <div class="website-status">
 
-                        ${site.enabled ? "🟢 Enabled" : "⚪ Disabled"}
+                        ${enabled ? "🟢 Enabled" : "⚪ Disabled"}
 
                     </div>
 
                 </div>
 
-                <button
-                    class="delete-button"
-                    data-host="${site.hostname}">
+                <div style="display:flex;gap:10px;">
 
-                    Delete
+                    <button
+                        class="toggle-button"
+                        data-host="${site.hostname}">
 
-                </button>
+                        ${enabled ? "Disable" : "Enable"}
+
+                    </button>
+
+                    <button
+                        class="delete-button"
+                        data-host="${site.hostname}">
+
+                        Delete
+
+                    </button>
+
+                </div>
 
             `;
 
@@ -75,6 +89,24 @@ const WebsiteList = {
                 button.addEventListener("click", async () => {
 
                     await RTLStorage.removeWebsite(
+
+                        button.dataset.host
+
+                    );
+
+                    this.render();
+
+                });
+
+            });
+
+        document
+            .querySelectorAll(".toggle-button")
+            .forEach(button => {
+
+                button.addEventListener("click", async () => {
+
+                    await RTLStorage.toggleSite(
 
                         button.dataset.host
 
