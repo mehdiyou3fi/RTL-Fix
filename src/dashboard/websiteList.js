@@ -114,9 +114,23 @@ const WebsiteList = {
 
                 button.addEventListener("click", async () => {
 
+                    const hostname = button.dataset.host;
+
+                    const confirmed = confirm(
+
+                        `Delete "${hostname}" ?`
+
+                    );
+
+                    if (!confirmed) {
+
+                        return;
+
+                    }
+
                     await RTLStorage.removeWebsite(
 
-                        button.dataset.host
+                        hostname
 
                     );
 
