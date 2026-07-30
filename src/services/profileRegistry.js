@@ -11,33 +11,39 @@ const ProfileRegistry = {
 
     profiles: new Map(),
 
-    register(hostname, profile) {
+    register(profile) {
 
-        this.profiles.set(hostname, profile);
+        this.profiles.set(
 
-    },
+            profile.id,
 
-    unregister(hostname) {
+            profile
 
-        this.profiles.delete(hostname);
-
-    },
-
-    get(hostname) {
-
-        return this.profiles.get(hostname) ?? null;
+        );
 
     },
 
-    has(hostname) {
+    unregister(profileId) {
 
-        return this.profiles.has(hostname);
+        this.profiles.delete(profileId);
+
+    },
+
+    get(profileId) {
+
+        return this.profiles.get(profileId) ?? null;
+
+    },
+
+    has(profileId) {
+
+        return this.profiles.has(profileId);
 
     },
 
     all() {
 
-        return [...this.profiles.entries()];
+        return [...this.profiles.values()];
 
     }
 

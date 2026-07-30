@@ -15,15 +15,10 @@ async function getCurrentSite() {
     const hostname = window.location.hostname;
 
     /*
-     * Built-in profile
+     * Built-in websites
      */
-    const builtinProfile = ProfileRegistry.get(
 
-        hostname
-
-    );
-
-    if (builtinProfile) {
+    if (hostname === "chat.deepseek.com") {
 
         return {
 
@@ -31,7 +26,7 @@ async function getCurrentSite() {
 
             builtin: true,
 
-            profile: builtinProfile
+            profile: ProfileRegistry.get("deepseek")
 
         };
 
@@ -40,6 +35,7 @@ async function getCurrentSite() {
     /*
      * Custom websites
      */
+
     const websites = await RTLStorage.getWebsites();
 
     const customSite = websites.find(
@@ -54,13 +50,19 @@ async function getCurrentSite() {
 
     }
 
+    const profile = ProfileRegistry.get(
+
+        customSite.profileId ?? "basic"
+
+    );
+
     return {
 
         hostname,
 
         builtin: false,
 
-        profile: BasicProfile
+        profile
 
     };
 

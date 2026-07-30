@@ -2,7 +2,13 @@
 
 const BasicProfile = {
 
+    id: "basic",
+
     name: "Basic",
+
+    description: "Default RTL profile",
+
+    css: "basic.css",
 
     selectors: [
 
@@ -14,4 +20,4 @@ const BasicProfile = {
 
 Object.freeze(BasicProfile);
 
-globalThis.BasicProfile = BasicProfile;
+ProfileRegistry.register(BasicProfile);

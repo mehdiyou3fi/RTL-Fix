@@ -2,7 +2,13 @@
 
 const DeepSeekProfile = {
 
+    id: "deepseek",
+
     name: "DeepSeek",
+
+    description: "RTL profile for DeepSeek",
+
+    css: "deepseek.css",
 
     selectors: [
 
@@ -14,4 +20,4 @@ const DeepSeekProfile = {
 
 Object.freeze(DeepSeekProfile);
 
-globalThis.DeepSeekProfile = DeepSeekProfile;
+ProfileRegistry.register(DeepSeekProfile);
