@@ -9,6 +9,8 @@ const WebsiteActions = {
 
     editing: null,
 
+    saveButton: null,
+
     init() {
 
         this.input =
@@ -17,9 +19,14 @@ const WebsiteActions = {
         this.editing =
             document.getElementById("editing-hostname");
 
+        this.saveButton =
+            document.getElementById("save-button");
+
     },
 
     async save() {
+
+        this.saveButton.disabled = true;
 
         let hostname = this.input.value
             .trim()
@@ -31,21 +38,19 @@ const WebsiteActions = {
 
         if (!HOSTNAME_REGEX.test(hostname)) {
 
+            Toast.error("Invalid hostname.");
+
             this.input.focus();
 
             this.input.select();
+
+            this.saveButton.disabled = false;
 
             return;
 
         }
 
         const oldHostname = this.editing.value;
-
-        /*
-        ==========================
-        Edit Website
-        ==========================
-        */
 
         if (oldHostname) {
 
@@ -66,9 +71,13 @@ const WebsiteActions = {
 
             ) {
 
+                Toast.error("Website already exists.");
+
                 this.input.focus();
 
                 this.input.select();
+
+                this.saveButton.disabled = false;
 
                 return;
 
@@ -109,13 +118,9 @@ const WebsiteActions = {
 
             }
 
-        }
+            Toast.success("Website updated.");
 
-        /*
-        ==========================
-        Add Website
-        ==========================
-        */
+        }
 
         else {
 
@@ -124,19 +129,27 @@ const WebsiteActions = {
 
             if (!added) {
 
+                Toast.error("Website already exists.");
+
                 this.input.focus();
 
                 this.input.select();
 
+                this.saveButton.disabled = false;
+
                 return;
 
             }
+
+            Toast.success("Website added.");
 
         }
 
         DashboardModal.close();
 
         WebsiteList.render();
+
+        this.saveButton.disabled = false;
 
     }
 

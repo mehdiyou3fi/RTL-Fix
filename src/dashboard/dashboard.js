@@ -12,6 +12,8 @@ const Dashboard = {
 
         const searchInput = document.getElementById("search-input");
 
+        const hostnameInput = document.getElementById("hostname-input");
+
         Toast.init();
 
         DashboardModal.init();
@@ -44,6 +46,24 @@ const Dashboard = {
 
         );
 
+        hostnameInput.addEventListener(
+
+            "keydown",
+
+            (event) => {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    WebsiteActions.save();
+
+                }
+
+            }
+
+        );
+
         searchInput.addEventListener(
 
             "input",
@@ -63,8 +83,6 @@ const Dashboard = {
         });
 
         WebsiteList.render();
-
-        Toast.success("Dashboard loaded.");
 
     }
 
