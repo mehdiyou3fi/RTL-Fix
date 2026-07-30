@@ -12,6 +12,8 @@ const Dashboard = {
 
         const searchInput = document.getElementById("search-input");
 
+        Toast.init();
+
         DashboardModal.init();
 
         WebsiteList.init();
@@ -61,6 +63,8 @@ const Dashboard = {
         });
 
         WebsiteList.render();
+
+        Toast.success("Dashboard loaded.");
 
     }
 
