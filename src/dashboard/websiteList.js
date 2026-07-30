@@ -62,7 +62,7 @@ const WebsiteList = {
 
                     <div class="website-status">
 
-                        ${enabled ? "🟢 Enabled" : "⚪ Disabled"}
+                        ${enabled ? "Enabled" : "Disabled"}
 
                     </div>
 
@@ -70,13 +70,17 @@ const WebsiteList = {
 
                 <div class="website-actions">
 
-                    <button
-                        class="toggle-button"
-                        data-host="${site.hostname}">
+                    <label class="switch">
 
-                        ${enabled ? "Disable" : "Enable"}
+                        <input
+                            type="checkbox"
+                            class="toggle-switch"
+                            data-host="${site.hostname}"
+                            ${enabled ? "checked" : ""}>
 
-                    </button>
+                        <span class="slider"></span>
+
+                    </label>
 
                     <button
                         class="edit-button"
@@ -117,22 +121,16 @@ const WebsiteList = {
                     const hostname = button.dataset.host;
 
                     const confirmed = confirm(
-
                         `Delete "${hostname}" ?`
-
                     );
 
                     if (!confirmed) {
-
                         return;
-
                     }
 
-                    await RTLStorage.removeWebsite(
+                    await RTLStorage.removeWebsite(hostname);
 
-                        hostname
-
-                    );
+                    Toast.success("Website deleted.");
 
                     this.render();
 
@@ -141,15 +139,20 @@ const WebsiteList = {
             });
 
         document
-            .querySelectorAll(".toggle-button")
-            .forEach(button => {
+            .querySelectorAll(".toggle-switch")
+            .forEach(toggle => {
 
-                button.addEventListener("click", async () => {
+                toggle.addEventListener("change", async () => {
 
-                    await RTLStorage.toggleSite(
+                    const enabled =
+                        await RTLStorage.toggleSite(
+                            toggle.dataset.host
+                        );
 
-                        button.dataset.host
-
+                    Toast.info(
+                        enabled
+                            ? "Website enabled."
+                            : "Website disabled."
                     );
 
                     this.render();
@@ -165,9 +168,7 @@ const WebsiteList = {
                 button.addEventListener("click", () => {
 
                     DashboardModal.openEdit(
-
                         button.dataset.host
-
                     );
 
                 });
