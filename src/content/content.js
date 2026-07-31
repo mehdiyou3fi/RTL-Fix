@@ -1,30 +1,16 @@
-/**
- * ==========================================================
- * RTL Fix
- * ----------------------------------------------------------
- * File:
- * content.js
- *
- * Description:
- * Handles extension state and messages.
- *
- * Version:
- * 2.1.0
- * ==========================================================
- */
-
 "use strict";
 
 console.log("[RTL Fix] Content script loaded.");
 
-/**
- * Apply extension state.
- */
-function applyExtensionState(enabled) {
+async function refreshRTL() {
+
+    const hostname = window.location.hostname;
+
+    const enabled = await RTLStorage.isSiteEnabled(hostname);
 
     if (enabled) {
 
-        injectStyle();
+        await injectStyle();
 
     } else {
 
@@ -34,39 +20,24 @@ function applyExtensionState(enabled) {
 
 }
 
-/**
- * Restore current site's state.
- */
-async function restoreExtensionState() {
-
-    const hostname = window.location.hostname;
-
-    const result = await chrome.storage.local.get("enabledSites");
-
-    const sites = result.enabledSites ?? {};
-
-    const enabled = sites[hostname] === true;
-
-    console.log("[RTL Fix] Restored:", hostname, enabled);
-
-    applyExtensionState(enabled);
-
-}
-
-/**
- * Listen for messages.
- */
 chrome.runtime.onMessage.addListener((message) => {
 
-    if (message.type !== "EXTENSION_STATE_CHANGED") {
-        return;
-    }
+    switch (message.type) {
 
-    applyExtensionState(message.enabled);
+        case "EXTENSION_STATE_CHANGED":
+
+            refreshRTL();
+
+            break;
+
+        case "WEBSITE_LIST_CHANGED":
+
+            refreshRTL();
+
+            break;
+
+    }
 
 });
 
-/**
- * Init.
- */
-restoreExtensionState();
+refreshRTL();
