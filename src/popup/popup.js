@@ -5,6 +5,15 @@ const toggleSwitch = document.getElementById("toggle-switch");
 const siteName = document.getElementById("site-name");
 const siteHost = document.getElementById("site-host");
 
+const addWebsiteButton =
+    document.getElementById("add-website-button");
+
+const dashboardButton =
+    document.getElementById("dashboard-button");
+
+const githubLink =
+    document.getElementById("github-link");
+
 /**
  * Get active tab.
  */
@@ -65,18 +74,20 @@ async function refreshPopup() {
 
     siteHost.textContent = hostname;
 
-    const enabled = await RTLStorage.isSiteEnabled(hostname);
+    const enabled =
+        await RTLStorage.isSiteEnabled(hostname);
 
     toggleSwitch.checked = enabled;
 
-    statusText.textContent = enabled
-        ? "Enabled"
-        : "Disabled";
+    statusText.textContent =
+        enabled
+            ? "Enabled"
+            : "Disabled";
 
 }
 
 /**
- * Toggle.
+ * Toggle RTL.
  */
 toggleSwitch.addEventListener("change", async () => {
 
@@ -88,7 +99,8 @@ toggleSwitch.addEventListener("change", async () => {
 
     }
 
-    const hostname = new URL(tab.url).hostname;
+    const hostname =
+        new URL(tab.url).hostname;
 
     await RTLStorage.setSiteEnabled(
 
@@ -114,17 +126,101 @@ toggleSwitch.addEventListener("change", async () => {
 
         );
 
-    } catch (error) {
+    }
 
-        console.warn("[RTL Fix]", error);
+    catch (error) {
+
+        console.warn(
+
+            "[RTL Fix]",
+
+            error
+
+        );
 
     }
 
-    statusText.textContent = toggleSwitch.checked
-        ? "Enabled"
-        : "Disabled";
+    statusText.textContent =
+        toggleSwitch.checked
+            ? "Enabled"
+            : "Disabled";
 
 });
+
+/**
+ * Add current website.
+ */
+addWebsiteButton.addEventListener(
+
+    "click",
+
+    async () => {
+
+        const tab =
+            await getCurrentTab();
+
+        if (!tab?.url) {
+
+            return;
+
+        }
+
+        const hostname =
+            new URL(tab.url).hostname;
+
+        const added =
+            await RTLStorage.addWebsite(
+
+                hostname
+
+            );
+
+        if (added) {
+
+            alert(
+
+                `"${hostname}" added successfully.`
+
+            );
+
+        }
+
+        else {
+
+            alert(
+
+                `"${hostname}" already exists.`
+
+            );
+
+        }
+
+    }
+
+);
+
+/**
+ * Open dashboard.
+ */
+dashboardButton.addEventListener(
+
+    "click",
+
+    () => {
+
+        chrome.runtime.openOptionsPage();
+
+    }
+
+);
+
+/**
+ * GitHub.
+ */
+githubLink.href =
+    "https://github.com/mehdiyou3fi";
+
+githubLink.target = "_blank";
 
 /**
  * Init.

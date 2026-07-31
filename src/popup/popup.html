@@ -5,7 +5,9 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>RTL Fix</title>
 
@@ -93,15 +95,48 @@
 
         </section>
 
-        <footer>
+        <section class="popup-actions">
 
-            RTL Fix • Chrome Extension
+            <button
+                id="add-website-button"
+                class="primary-button">
+
+                + Add Website
+
+            </button>
+
+            <button
+                id="dashboard-button"
+                class="secondary-button">
+
+                Open Dashboard
+
+            </button>
+
+        </section>
+
+        <footer class="popup-footer">
+
+            <span>
+
+                Made by RSA
+
+            </span>
+
+            <a
+                id="github-link"
+                href="#">
+
+                github.com/mehdiyou3fi
+
+            </a>
 
         </footer>
 
     </main>
 
     <script src="../services/storage.js"></script>
+
     <script src="popup.js"></script>
 
 </body>
