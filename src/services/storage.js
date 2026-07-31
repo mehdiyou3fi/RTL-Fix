@@ -60,12 +60,29 @@ const RTLStorage = {
         }
 
         await this.set(
-
             ENABLED_SITES_KEY,
-
             sites
-
         );
+
+        /*
+        ------------------------------------------
+        Sync Website Object
+        ------------------------------------------
+        */
+
+        const websites = await this.getWebsites();
+
+        const site = websites.find(
+            site => site.hostname === hostname
+        );
+
+        if (site) {
+
+            site.enabled = enabled;
+
+            await this.saveWebsites(websites);
+
+        }
 
     },
 
@@ -74,11 +91,8 @@ const RTLStorage = {
         const enabled = !(await this.isSiteEnabled(hostname));
 
         await this.setSiteEnabled(
-
             hostname,
-
             enabled
-
         );
 
         return enabled;
@@ -100,11 +114,8 @@ const RTLStorage = {
     async saveWebsites(websites) {
 
         await this.set(
-
             WEBSITES_KEY,
-
             websites
-
         );
 
     },
@@ -114,9 +125,7 @@ const RTLStorage = {
         const websites = await this.getWebsites();
 
         const exists = websites.some(
-
             site => site.hostname === hostname
-
         );
 
         if (exists) {
@@ -135,10 +144,21 @@ const RTLStorage = {
 
         });
 
-        await this.saveWebsites(
+        await this.saveWebsites(websites);
 
-            websites
+        /*
+        ------------------------------------------
+        Automatically enable new website
+        ------------------------------------------
+        */
 
+        const enabledSites = await this.getEnabledSites();
+
+        enabledSites[hostname] = true;
+
+        await this.set(
+            ENABLED_SITES_KEY,
+            enabledSites
         );
 
         return true;
@@ -147,16 +167,35 @@ const RTLStorage = {
 
     async removeWebsite(hostname) {
 
+        /*
+        ------------------------------------------
+        Remove website object
+        ------------------------------------------
+        */
+
         const websites = await this.getWebsites();
 
         await this.saveWebsites(
 
             websites.filter(
-
                 site => site.hostname !== hostname
-
             )
 
+        );
+
+        /*
+        ------------------------------------------
+        Remove enabled state
+        ------------------------------------------
+        */
+
+        const enabledSites = await this.getEnabledSites();
+
+        delete enabledSites[hostname];
+
+        await this.set(
+            ENABLED_SITES_KEY,
+            enabledSites
         );
 
     }
