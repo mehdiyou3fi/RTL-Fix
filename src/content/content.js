@@ -2,35 +2,47 @@
 
 console.log("[RTL Fix] Content script loaded.");
 
+/**
+ * Refresh current page RTL state.
+ */
 async function refreshRTL() {
 
-    const hostname = window.location.hostname;
+    try {
 
-    const enabled = await RTLStorage.isSiteEnabled(hostname);
+        const hostname = window.location.hostname;
 
-    if (enabled) {
+        const enabled = await RTLStorage.isSiteEnabled(hostname);
 
-        await injectStyle();
+        if (enabled) {
 
-    } else {
+            await injectStyle();
 
-        removeStyle();
+        } else {
+
+            removeStyle();
+
+        }
+
+    } catch (error) {
+
+        console.error("[RTL Fix]", error);
 
     }
 
 }
 
+/**
+ * Listen for changes from popup/background.
+ */
 chrome.runtime.onMessage.addListener((message) => {
 
     switch (message.type) {
 
         case "EXTENSION_STATE_CHANGED":
 
-            refreshRTL();
-
-            break;
-
         case "WEBSITE_LIST_CHANGED":
+
+        case "SYNC_EXTENSION_STATE":
 
             refreshRTL();
 
@@ -40,4 +52,35 @@ chrome.runtime.onMessage.addListener((message) => {
 
 });
 
+/**
+ * Refresh when storage changes
+ * (works even if message was missed)
+ */
+chrome.storage.onChanged.addListener((changes, area) => {
+
+    if (area !== "local") {
+
+        return;
+
+    }
+
+    if (
+
+        changes.enabledSites ||
+
+        changes.extensionEnabled ||
+
+        changes.websites
+
+    ) {
+
+        refreshRTL();
+
+    }
+
+});
+
+/**
+ * Initial load.
+ */
 refreshRTL();
