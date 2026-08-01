@@ -185,7 +185,49 @@ dashboardButton.addEventListener(
 
     "click",
 
-    () => {
+    async () => {
+
+        const dashboardUrl =
+            chrome.runtime.getURL(
+            "src/dashboard/dashboard.html"
+            );
+
+        const tabs =
+            await chrome.tabs.query({});
+
+        const dashboardTab =
+            tabs.find(
+
+                tab =>
+
+                    tab.url &&
+                    tab.url.includes("/src/dashboard/dashboard.html")
+
+            );
+
+        if (dashboardTab) {
+
+            await chrome.tabs.reload(
+                dashboardTab.id
+            );
+
+            await chrome.tabs.update(
+                dashboardTab.id,
+                {
+                    active: true
+                }
+            );
+
+            await chrome.windows.update(
+                dashboardTab.windowId,
+                {
+                    focused: true
+                }
+            );
+
+            return;
+
+        }
 
         chrome.runtime.openOptionsPage();
 
