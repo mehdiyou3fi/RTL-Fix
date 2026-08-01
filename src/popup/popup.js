@@ -75,7 +75,7 @@ async function refreshPopup() {
     siteHost.textContent = hostname;
 
     const enabled =
-        await RTLStorage.isSiteEnabled(hostname);
+        await RTLStorage.isExtensionEnabled();
 
     toggleSwitch.checked = enabled;
 
@@ -87,56 +87,41 @@ async function refreshPopup() {
 }
 
 /**
- * Toggle RTL.
+ * Global Toggle
  */
 toggleSwitch.addEventListener("change", async () => {
 
     const tab = await getCurrentTab();
 
-    if (!tab?.id || !tab.url) {
-
-        return;
-
-    }
-
-    const hostname =
-        new URL(tab.url).hostname;
-
-    await RTLStorage.setSiteEnabled(
-
-        hostname,
-
+    await RTLStorage.setExtensionEnabled(
         toggleSwitch.checked
-
     );
 
     try {
 
-        await chrome.tabs.sendMessage(
+        if (tab?.id) {
 
-            tab.id,
+            await chrome.tabs.sendMessage(
 
-            {
+                tab.id,
 
-                type: "EXTENSION_STATE_CHANGED",
+                {
 
-                enabled: toggleSwitch.checked
+                    type: "EXTENSION_STATE_CHANGED",
 
-            }
+                    enabled: toggleSwitch.checked
 
-        );
+                }
+
+            );
+
+        }
 
     }
 
     catch (error) {
 
-        console.warn(
-
-            "[RTL Fix]",
-
-            error
-
-        );
+        console.warn("[RTL Fix]", error);
 
     }
 
@@ -170,17 +155,13 @@ addWebsiteButton.addEventListener(
 
         const added =
             await RTLStorage.addWebsite(
-
                 hostname
-
             );
 
         if (added) {
 
             alert(
-
                 `"${hostname}" added successfully.`
-
             );
 
         }
@@ -188,9 +169,7 @@ addWebsiteButton.addEventListener(
         else {
 
             alert(
-
                 `"${hostname}" already exists.`
-
             );
 
         }

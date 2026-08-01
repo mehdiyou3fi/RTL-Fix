@@ -2,26 +2,43 @@
 
 console.log("===== STORAGE LOADED =====");
 
+const EXTENSION_ENABLED_KEY = "extensionEnabled";
 const ENABLED_SITES_KEY = "enabledSites";
 const WEBSITES_KEY = "websites";
 
 const RTLStorage = {
 
     async get(key) {
-
         const result = await chrome.storage.local.get(key);
-
         return result[key];
-
     },
 
     async set(key, value) {
-
         await chrome.storage.local.set({
-
             [key]: value
-
         });
+    },
+
+    /*
+    ==========================================
+    Extension
+    ==========================================
+    */
+
+    async isExtensionEnabled() {
+
+        const enabled = await this.get(EXTENSION_ENABLED_KEY);
+
+        return enabled !== false;
+
+    },
+
+    async setExtensionEnabled(enabled) {
+
+        await this.set(
+            EXTENSION_ENABLED_KEY,
+            enabled
+        );
 
     },
 
@@ -38,6 +55,15 @@ const RTLStorage = {
     },
 
     async isSiteEnabled(hostname) {
+
+        const extensionEnabled =
+            await this.isExtensionEnabled();
+
+        if (!extensionEnabled) {
+
+            return false;
+
+        }
 
         const sites = await this.getEnabledSites();
 
@@ -64,17 +90,13 @@ const RTLStorage = {
             sites
         );
 
-        /*
-        ------------------------------------------
-        Sync Website Object
-        ------------------------------------------
-        */
+        const websites =
+            await this.getWebsites();
 
-        const websites = await this.getWebsites();
-
-        const site = websites.find(
-            site => site.hostname === hostname
-        );
+        const site =
+            websites.find(
+                site => site.hostname === hostname
+            );
 
         if (site) {
 
@@ -88,7 +110,8 @@ const RTLStorage = {
 
     async toggleSite(hostname) {
 
-        const enabled = !(await this.isSiteEnabled(hostname));
+        const enabled =
+            !(await this.isSiteEnabled(hostname));
 
         await this.setSiteEnabled(
             hostname,
@@ -122,11 +145,13 @@ const RTLStorage = {
 
     async addWebsite(hostname) {
 
-        const websites = await this.getWebsites();
+        const websites =
+            await this.getWebsites();
 
-        const exists = websites.some(
-            site => site.hostname === hostname
-        );
+        const exists =
+            websites.some(
+                site => site.hostname === hostname
+            );
 
         if (exists) {
 
@@ -146,13 +171,8 @@ const RTLStorage = {
 
         await this.saveWebsites(websites);
 
-        /*
-        ------------------------------------------
-        Automatically enable new website
-        ------------------------------------------
-        */
-
-        const enabledSites = await this.getEnabledSites();
+        const enabledSites =
+            await this.getEnabledSites();
 
         enabledSites[hostname] = true;
 
@@ -167,13 +187,8 @@ const RTLStorage = {
 
     async removeWebsite(hostname) {
 
-        /*
-        ------------------------------------------
-        Remove website object
-        ------------------------------------------
-        */
-
-        const websites = await this.getWebsites();
+        const websites =
+            await this.getWebsites();
 
         await this.saveWebsites(
 
@@ -183,13 +198,8 @@ const RTLStorage = {
 
         );
 
-        /*
-        ------------------------------------------
-        Remove enabled state
-        ------------------------------------------
-        */
-
-        const enabledSites = await this.getEnabledSites();
+        const enabledSites =
+            await this.getEnabledSites();
 
         delete enabledSites[hostname];
 
