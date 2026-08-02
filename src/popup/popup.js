@@ -15,6 +15,19 @@ const githubLink =
     document.getElementById("github-link");
 
 /**
+ * Init Toast
+ */
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (typeof Toast !== "undefined") {
+
+        Toast.init();
+
+    }
+
+});
+
+/**
  * Get active tab.
  */
 async function getCurrentTab() {
@@ -158,19 +171,21 @@ addWebsiteButton.addEventListener(
                 hostname
             );
 
-        if (added) {
+        if (typeof Toast !== "undefined") {
 
-            alert(
-                `"${hostname}" added successfully.`
-            );
+            if (added) {
 
-        }
+                Toast.success(
+                    `"${hostname}" added successfully.`
+                );
 
-        else {
+            } else {
 
-            alert(
-                `"${hostname}" already exists.`
-            );
+                Toast.warning(
+                    `"${hostname}" already exists.`
+                );
+
+            }
 
         }
 
@@ -186,11 +201,6 @@ dashboardButton.addEventListener(
     "click",
 
     async () => {
-
-        const dashboardUrl =
-            chrome.runtime.getURL(
-            "src/dashboard/dashboard.html"
-            );
 
         const tabs =
             await chrome.tabs.query({});

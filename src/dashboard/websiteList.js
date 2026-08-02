@@ -120,6 +120,7 @@ const WebsiteList = {
 
                     const hostname = button.dataset.host;
 
+                    // فقط confirm
                     const confirmed = confirm(
                         `Delete "${hostname}" ?`
                     );
