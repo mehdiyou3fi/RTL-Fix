@@ -28,6 +28,23 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
+ * Loading State
+ */
+function setLoading(loading) {
+
+    toggleSwitch.disabled = loading;
+    addWebsiteButton.disabled = loading;
+    dashboardButton.disabled = loading;
+
+    if (loading) {
+
+        statusText.textContent = "Loading...";
+
+    }
+
+}
+
+/**
  * Get active tab.
  */
 async function getCurrentTab() {
@@ -65,6 +82,8 @@ function getDisplayName(hostname) {
  */
 async function refreshPopup() {
 
+    setLoading(true);
+
     const tab = await getCurrentTab();
 
     if (!tab || !tab.url) {
@@ -76,6 +95,8 @@ async function refreshPopup() {
         siteName.textContent = "-";
 
         siteHost.textContent = "-";
+
+        setLoading(false);
 
         return;
 
@@ -96,6 +117,8 @@ async function refreshPopup() {
         enabled
             ? "Enabled"
             : "Disabled";
+
+    setLoading(false);
 
 }
 
