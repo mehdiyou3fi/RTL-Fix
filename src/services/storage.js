@@ -9,14 +9,22 @@ const WEBSITES_KEY = "websites";
 const RTLStorage = {
 
     async get(key) {
-        const result = await chrome.storage.local.get(key);
+
+        const result =
+            await chrome.storage.local.get(key);
+
         return result[key];
+
     },
 
     async set(key, value) {
+
         await chrome.storage.local.set({
+
             [key]: value
+
         });
+
     },
 
     /*
@@ -27,7 +35,8 @@ const RTLStorage = {
 
     async isExtensionEnabled() {
 
-        const enabled = await this.get(EXTENSION_ENABLED_KEY);
+        const enabled =
+            await this.get(EXTENSION_ENABLED_KEY);
 
         return enabled !== false;
 
@@ -36,8 +45,11 @@ const RTLStorage = {
     async setExtensionEnabled(enabled) {
 
         await this.set(
+
             EXTENSION_ENABLED_KEY,
+
             enabled
+
         );
 
     },
@@ -50,7 +62,11 @@ const RTLStorage = {
 
     async getEnabledSites() {
 
-        return (await this.get(ENABLED_SITES_KEY)) ?? {};
+        return (
+
+            await this.get(ENABLED_SITES_KEY)
+
+        ) ?? {};
 
     },
 
@@ -65,7 +81,8 @@ const RTLStorage = {
 
         }
 
-        const sites = await this.getEnabledSites();
+        const sites =
+            await this.getEnabledSites();
 
         return sites[hostname] === true;
 
@@ -73,21 +90,27 @@ const RTLStorage = {
 
     async setSiteEnabled(hostname, enabled) {
 
-        const sites = await this.getEnabledSites();
+        const sites =
+            await this.getEnabledSites();
 
         if (enabled) {
 
             sites[hostname] = true;
 
-        } else {
+        }
+
+        else {
 
             delete sites[hostname];
 
         }
 
         await this.set(
+
             ENABLED_SITES_KEY,
+
             sites
+
         );
 
         const websites =
@@ -95,14 +118,21 @@ const RTLStorage = {
 
         const site =
             websites.find(
-                site => site.hostname === hostname
+
+                site =>
+                    site.hostname === hostname
+
             );
 
         if (site) {
 
             site.enabled = enabled;
 
-            await this.saveWebsites(websites);
+            await this.saveWebsites(
+
+                websites
+
+            );
 
         }
 
@@ -111,11 +141,19 @@ const RTLStorage = {
     async toggleSite(hostname) {
 
         const enabled =
-            !(await this.isSiteEnabled(hostname));
+
+            !(await this.isSiteEnabled(
+
+                hostname
+
+            ));
 
         await this.setSiteEnabled(
+
             hostname,
+
             enabled
+
         );
 
         return enabled;
@@ -130,15 +168,22 @@ const RTLStorage = {
 
     async getWebsites() {
 
-        return (await this.get(WEBSITES_KEY)) ?? [];
+        return (
+
+            await this.get(WEBSITES_KEY)
+
+        ) ?? [];
 
     },
 
     async saveWebsites(websites) {
 
         await this.set(
+
             WEBSITES_KEY,
+
             websites
+
         );
 
     },
@@ -150,7 +195,10 @@ const RTLStorage = {
 
         const exists =
             websites.some(
-                site => site.hostname === hostname
+
+                site =>
+                    site.hostname === hostname
+
             );
 
         if (exists) {
@@ -165,11 +213,17 @@ const RTLStorage = {
 
             enabled: true,
 
+            profileId: "basic",
+
             createdAt: Date.now()
 
         });
 
-        await this.saveWebsites(websites);
+        await this.saveWebsites(
+
+            websites
+
+        );
 
         const enabledSites =
             await this.getEnabledSites();
@@ -177,8 +231,11 @@ const RTLStorage = {
         enabledSites[hostname] = true;
 
         await this.set(
+
             ENABLED_SITES_KEY,
+
             enabledSites
+
         );
 
         return true;
@@ -193,7 +250,10 @@ const RTLStorage = {
         await this.saveWebsites(
 
             websites.filter(
-                site => site.hostname !== hostname
+
+                site =>
+                    site.hostname !== hostname
+
             )
 
         );
@@ -204,8 +264,52 @@ const RTLStorage = {
         delete enabledSites[hostname];
 
         await this.set(
+
             ENABLED_SITES_KEY,
+
             enabledSites
+
+        );
+
+    },
+
+    /*
+    ==========================================
+    Profile
+    ==========================================
+    */
+
+    async setWebsiteProfile(
+
+        hostname,
+
+        profileId
+
+    ) {
+
+        const websites =
+            await this.getWebsites();
+
+        const site =
+            websites.find(
+
+                site =>
+                    site.hostname === hostname
+
+            );
+
+        if (!site) {
+
+            return;
+
+        }
+
+        site.profileId = profileId;
+
+        await this.saveWebsites(
+
+            websites
+
         );
 
     }
