@@ -3,6 +3,8 @@
 const HOSTNAME_REGEX =
 /^(?!:\/\/)([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
 
+const DEFAULT_PROFILE = "basic";
+
 const WebsiteActions = {
 
     input: null,
@@ -41,7 +43,6 @@ const WebsiteActions = {
             Toast.error("Invalid hostname.");
 
             this.input.focus();
-
             this.input.select();
 
             this.saveButton.disabled = false;
@@ -52,10 +53,10 @@ const WebsiteActions = {
 
         const oldHostname = this.editing.value;
 
-        if (oldHostname) {
+        const websites =
+            await RTLStorage.getWebsites();
 
-            const websites =
-                await RTLStorage.getWebsites();
+        if (oldHostname) {
 
             if (
 
@@ -74,7 +75,6 @@ const WebsiteActions = {
                 Toast.error("Website already exists.");
 
                 this.input.focus();
-
                 this.input.select();
 
                 this.saveButton.disabled = false;
@@ -89,6 +89,12 @@ const WebsiteActions = {
 
                     site.hostname = hostname;
 
+                    if (!site.profileId) {
+
+                        site.profileId = DEFAULT_PROFILE;
+
+                    }
+
                 }
 
             }
@@ -99,21 +105,15 @@ const WebsiteActions = {
                 await RTLStorage.isSiteEnabled(oldHostname);
 
             await RTLStorage.setSiteEnabled(
-
                 oldHostname,
-
                 false
-
             );
 
             if (enabled) {
 
                 await RTLStorage.setSiteEnabled(
-
                     hostname,
-
                     true
-
                 );
 
             }
@@ -124,15 +124,17 @@ const WebsiteActions = {
 
         else {
 
-            const added =
-                await RTLStorage.addWebsite(hostname);
+            if (
 
-            if (!added) {
+                websites.some(
+                    site => site.hostname === hostname
+                )
+
+            ) {
 
                 Toast.error("Website already exists.");
 
                 this.input.focus();
-
                 this.input.select();
 
                 this.saveButton.disabled = false;
@@ -140,6 +142,25 @@ const WebsiteActions = {
                 return;
 
             }
+
+            websites.push({
+
+                hostname,
+
+                enabled: true,
+
+                profileId: DEFAULT_PROFILE,
+
+                createdAt: Date.now()
+
+            });
+
+            await RTLStorage.saveWebsites(websites);
+
+            await RTLStorage.setSiteEnabled(
+                hostname,
+                true
+            );
 
             Toast.success("Website added.");
 
