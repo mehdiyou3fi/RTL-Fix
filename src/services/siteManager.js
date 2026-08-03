@@ -26,6 +26,8 @@ async function getCurrentSite() {
 
             builtin: true,
 
+            profileId: "deepseek",
+
             profile: ProfileRegistry.get("deepseek")
 
         };
@@ -36,13 +38,15 @@ async function getCurrentSite() {
      * Custom websites
      */
 
-    const websites = await RTLStorage.getWebsites();
+    const websites =
+        await RTLStorage.getWebsites();
 
-    const customSite = websites.find(
+    const customSite =
+        websites.find(
 
-        site => site.hostname === hostname
+            site => site.hostname === hostname
 
-    );
+        );
 
     if (!customSite) {
 
@@ -50,11 +54,8 @@ async function getCurrentSite() {
 
     }
 
-    const profile = ProfileRegistry.get(
-
-        customSite.profileId ?? "basic"
-
-    );
+    const profileId =
+        customSite.profileId ?? "basic";
 
     return {
 
@@ -62,7 +63,9 @@ async function getCurrentSite() {
 
         builtin: false,
 
-        profile
+        profileId,
+
+        profile: ProfileRegistry.get(profileId)
 
     };
 
