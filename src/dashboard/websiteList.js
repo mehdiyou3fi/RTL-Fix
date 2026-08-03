@@ -6,19 +6,25 @@ const WebsiteList = {
 
     init() {
 
-        this.container = document.getElementById("website-list");
+        this.container =
+            document.getElementById("website-list");
 
     },
 
     async render() {
 
-        let websites = await RTLStorage.getWebsites();
+        let websites =
+            await RTLStorage.getWebsites();
 
-        const searchInput = document.getElementById("search-input");
+        const searchInput =
+            document.getElementById("search-input");
 
-        const keyword = searchInput
-            ? searchInput.value.trim().toLowerCase()
-            : "";
+        const keyword =
+            searchInput
+                ? searchInput.value
+                    .trim()
+                    .toLowerCase()
+                : "";
 
         if (keyword) {
 
@@ -35,9 +41,11 @@ const WebsiteList = {
         if (websites.length === 0) {
 
             this.container.innerHTML = `
+
                 <p class="empty">
                     No matching websites found.
                 </p>
+
             `;
 
             return;
@@ -46,23 +54,59 @@ const WebsiteList = {
 
         this.container.innerHTML = "";
 
+        const profiles = ProfileRegistry.all();
+
         for (const site of websites) {
 
-            const enabled = await RTLStorage.isSiteEnabled(site.hostname);
+            const enabled =
+                await RTLStorage.isSiteEnabled(
+                    site.hostname
+                );
 
-            const card = document.createElement("div");
+            const profileOptions =
+                profiles.map(profile => `
 
-            card.className = "website-card";
+                    <option
+                        value="${profile.id}"
+                        ${site.profileId === profile.id ? "selected" : ""}>
+
+                        ${profile.name}
+
+                    </option>
+
+                `).join("");
+
+            const card =
+                document.createElement("div");
+
+            card.className =
+                "website-card";
 
             card.innerHTML = `
 
                 <div>
 
-                    <strong>${site.hostname}</strong>
+                    <strong>
+
+                        ${site.hostname}
+
+                    </strong>
 
                     <div class="website-status">
 
                         ${enabled ? "Enabled" : "Disabled"}
+
+                    </div>
+
+                    <div class="website-profile">
+
+                        <select
+                            class="profile-select"
+                            data-host="${site.hostname}">
+
+                            ${profileOptions}
+
+                        </select>
 
                     </div>
 
@@ -116,26 +160,41 @@ const WebsiteList = {
             .querySelectorAll(".delete-button")
             .forEach(button => {
 
-                button.addEventListener("click", async () => {
+                button.addEventListener(
 
-                    const hostname = button.dataset.host;
+                    "click",
 
-                    // فقط confirm
-                    const confirmed = confirm(
-                        `Delete "${hostname}" ?`
-                    );
+                    async () => {
 
-                    if (!confirmed) {
-                        return;
+                        const hostname =
+                            button.dataset.host;
+
+                        const confirmed =
+                            confirm(
+
+                                `Delete "${hostname}" ?`
+
+                            );
+
+                        if (!confirmed) {
+
+                            return;
+
+                        }
+
+                        await RTLStorage.removeWebsite(
+                            hostname
+                        );
+
+                        Toast.success(
+                            "Website deleted."
+                        );
+
+                        this.render();
+
                     }
 
-                    await RTLStorage.removeWebsite(hostname);
-
-                    Toast.success("Website deleted.");
-
-                    this.render();
-
-                });
+                );
 
             });
 
@@ -143,22 +202,32 @@ const WebsiteList = {
             .querySelectorAll(".toggle-switch")
             .forEach(toggle => {
 
-                toggle.addEventListener("change", async () => {
+                toggle.addEventListener(
 
-                    const enabled =
-                        await RTLStorage.toggleSite(
-                            toggle.dataset.host
+                    "change",
+
+                    async () => {
+
+                        const enabled =
+                            await RTLStorage.toggleSite(
+
+                                toggle.dataset.host
+
+                            );
+
+                        Toast.info(
+
+                            enabled
+                                ? "Website enabled."
+                                : "Website disabled."
+
                         );
 
-                    Toast.info(
-                        enabled
-                            ? "Website enabled."
-                            : "Website disabled."
-                    );
+                        this.render();
 
-                    this.render();
+                    }
 
-                });
+                );
 
             });
 
@@ -166,13 +235,55 @@ const WebsiteList = {
             .querySelectorAll(".edit-button")
             .forEach(button => {
 
-                button.addEventListener("click", () => {
+                button.addEventListener(
 
-                    DashboardModal.openEdit(
-                        button.dataset.host
-                    );
+                    "click",
 
-                });
+                    () => {
+
+                        DashboardModal.openEdit(
+
+                            button.dataset.host
+
+                        );
+
+                    }
+
+                );
+
+            });
+
+        document
+            .querySelectorAll(".profile-select")
+            .forEach(select => {
+
+                select.addEventListener(
+
+                    "change",
+
+                    async () => {
+
+                        const hostname =
+                            select.dataset.host;
+
+                        const profileId =
+                            select.value;
+
+                        await RTLStorage.setWebsiteProfile(
+
+                            hostname,
+
+                            profileId
+
+                        );
+
+                        Toast.success(
+                            "Profile updated."
+                        );
+
+                    }
+
+                );
 
             });
 
