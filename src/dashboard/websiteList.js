@@ -54,27 +54,12 @@ const WebsiteList = {
 
         this.container.innerHTML = "";
 
-        const profiles = ProfileRegistry.all();
-
         for (const site of websites) {
 
             const enabled =
                 await RTLStorage.isSiteEnabled(
                     site.hostname
                 );
-
-            const profileOptions =
-                profiles.map(profile => `
-
-                    <option
-                        value="${profile.id}"
-                        ${site.profileId === profile.id ? "selected" : ""}>
-
-                        ${profile.name}
-
-                    </option>
-
-                `).join("");
 
             const card =
                 document.createElement("div");
@@ -95,18 +80,6 @@ const WebsiteList = {
                     <div class="website-status">
 
                         ${enabled ? "Enabled" : "Disabled"}
-
-                    </div>
-
-                    <div class="website-profile">
-
-                        <select
-                            class="profile-select"
-                            data-host="${site.hostname}">
-
-                            ${profileOptions}
-
-                        </select>
 
                     </div>
 
@@ -171,9 +144,7 @@ const WebsiteList = {
 
                         const confirmed =
                             confirm(
-
                                 `Delete "${hostname}" ?`
-
                             );
 
                         if (!confirmed) {
@@ -210,9 +181,7 @@ const WebsiteList = {
 
                         const enabled =
                             await RTLStorage.toggleSite(
-
                                 toggle.dataset.host
-
                             );
 
                         Toast.info(
@@ -242,43 +211,7 @@ const WebsiteList = {
                     () => {
 
                         DashboardModal.openEdit(
-
                             button.dataset.host
-
-                        );
-
-                    }
-
-                );
-
-            });
-
-        document
-            .querySelectorAll(".profile-select")
-            .forEach(select => {
-
-                select.addEventListener(
-
-                    "change",
-
-                    async () => {
-
-                        const hostname =
-                            select.dataset.host;
-
-                        const profileId =
-                            select.value;
-
-                        await RTLStorage.setWebsiteProfile(
-
-                            hostname,
-
-                            profileId
-
-                        );
-
-                        Toast.success(
-                            "Profile updated."
                         );
 
                     }
