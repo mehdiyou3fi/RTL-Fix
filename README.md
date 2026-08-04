@@ -157,3 +157,11 @@ https://github.com/mehdiyou3fi
 ---
 
 ⭐ If this project helped you, consider giving it a star.
+
+---
+
+## License
+
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
