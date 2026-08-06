@@ -14,9 +14,12 @@ const dashboardButton =
 const githubLink =
     document.getElementById("github-link");
 
-/**
- * Init Toast
- */
+/*
+==========================================
+Toast
+==========================================
+*/
+
 document.addEventListener("DOMContentLoaded", () => {
 
     if (typeof Toast !== "undefined") {
@@ -27,9 +30,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-/**
- * Loading State
- */
+/*
+==========================================
+Loading
+==========================================
+*/
+
 function setLoading(loading) {
 
     toggleSwitch.disabled = loading;
@@ -44,9 +50,12 @@ function setLoading(loading) {
 
 }
 
-/**
- * Get active tab.
- */
+/*
+==========================================
+Current Tab
+==========================================
+*/
+
 async function getCurrentTab() {
 
     const tabs = await chrome.tabs.query({
@@ -60,15 +69,21 @@ async function getCurrentTab() {
 
 }
 
-/**
- * Display name.
- */
+/*
+==========================================
+Display Name
+==========================================
+*/
+
 function getDisplayName(hostname) {
 
     switch (hostname) {
 
         case "chat.deepseek.com":
             return "🌐 DeepSeek";
+
+        case "chatgpt.com":
+            return "🤖 ChatGPT";
 
         default:
             return hostname;
@@ -77,9 +92,12 @@ function getDisplayName(hostname) {
 
 }
 
-/**
- * Refresh popup.
- */
+/*
+==========================================
+Refresh
+==========================================
+*/
+
 async function refreshPopup() {
 
     setLoading(true);
@@ -93,7 +111,6 @@ async function refreshPopup() {
         toggleSwitch.checked = false;
 
         siteName.textContent = "-";
-
         siteHost.textContent = "-";
 
         setLoading(false);
@@ -122,20 +139,35 @@ async function refreshPopup() {
 
 }
 
-/**
- * Global Toggle
- */
+/*
+==========================================
+Extension Toggle
+==========================================
+*/
+
 toggleSwitch.addEventListener("change", async () => {
 
-    const tab = await getCurrentTab();
+    const tab =
+        await getCurrentTab();
 
     await RTLStorage.setExtensionEnabled(
         toggleSwitch.checked
     );
 
-    try {
+    if (
 
-        if (tab?.id) {
+        tab?.id &&
+
+        tab.url &&
+
+        !tab.url.startsWith("chrome://") &&
+        !tab.url.startsWith("edge://") &&
+        !tab.url.startsWith("about:") &&
+        !tab.url.startsWith("chrome-extension://")
+
+    ) {
+
+        try {
 
             await chrome.tabs.sendMessage(
 
@@ -153,24 +185,32 @@ toggleSwitch.addEventListener("change", async () => {
 
         }
 
-    }
+        catch {
 
-    catch (error) {
+            /*
+             Ignore pages without content script.
+            */
 
-        console.warn("[RTL Fix]", error);
+        }
 
     }
 
     statusText.textContent =
+
         toggleSwitch.checked
+
             ? "Enabled"
+
             : "Disabled";
 
 });
 
-/**
- * Add current website.
- */
+/*
+==========================================
+Add Website
+==========================================
+*/
+
 addWebsiteButton.addEventListener(
 
     "click",
@@ -202,7 +242,9 @@ addWebsiteButton.addEventListener(
                     `"${hostname}" added successfully.`
                 );
 
-            } else {
+            }
+
+            else {
 
                 Toast.warning(
                     `"${hostname}" already exists.`
@@ -216,9 +258,12 @@ addWebsiteButton.addEventListener(
 
 );
 
-/**
- * Open dashboard.
- */
+/*
+==========================================
+Dashboard
+==========================================
+*/
+
 dashboardButton.addEventListener(
 
     "click",
@@ -234,7 +279,9 @@ dashboardButton.addEventListener(
                 tab =>
 
                     tab.url &&
-                    tab.url.includes("/src/dashboard/dashboard.html")
+                    tab.url.includes(
+                        "/src/dashboard/dashboard.html"
+                    )
 
             );
 
@@ -245,17 +292,27 @@ dashboardButton.addEventListener(
             );
 
             await chrome.tabs.update(
+
                 dashboardTab.id,
+
                 {
+
                     active: true
+
                 }
+
             );
 
             await chrome.windows.update(
+
                 dashboardTab.windowId,
+
                 {
+
                     focused: true
+
                 }
+
             );
 
             return;
@@ -268,15 +325,21 @@ dashboardButton.addEventListener(
 
 );
 
-/**
- * GitHub.
- */
+/*
+==========================================
+Github
+==========================================
+*/
+
 githubLink.href =
     "https://github.com/mehdiyou3fi";
 
 githubLink.target = "_blank";
 
-/**
- * Init.
- */
+/*
+==========================================
+Init
+==========================================
+*/
+
 refreshPopup();
