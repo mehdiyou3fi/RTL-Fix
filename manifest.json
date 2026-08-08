@@ -7,8 +7,6 @@
 
     "version": "0.2.0",
 
-    "minimum_chrome_version": "114",
-
     "permissions": [
         "storage",
         "activeTab",
@@ -19,8 +17,22 @@
         "<all_urls>"
     ],
 
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "rtlfix@mehdiyou3fi",
+            "strict_min_version": "128.0",
+            "data_collection_permissions": {
+                "required": [
+                    "none"
+                ]
+            }
+        }
+    },
+
     "background": {
-        "service_worker": "src/background/background.js",
+        "scripts": [
+            "src/background/background.js"
+        ],
         "type": "module"
     },
 
@@ -33,7 +45,9 @@
 
     "action": {
         "default_title": "RTL Fix",
+
         "default_popup": "src/popup/popup.html",
+
         "default_icon": {
             "16": "src/assets/icons/enabled/icon16.png",
             "32": "src/assets/icons/enabled/icon32.png",
@@ -49,6 +63,7 @@
             "matches": [
                 "<all_urls>"
             ],
+
             "js": [
                 "src/services/storage.js",
 
@@ -63,6 +78,7 @@
 
                 "src/content/content.js"
             ],
+
             "run_at": "document_idle"
         }
     ],
@@ -72,6 +88,7 @@
             "resources": [
                 "src/profiles/*.css"
             ],
+
             "matches": [
                 "<all_urls>"
             ]
