@@ -38,21 +38,29 @@ const WebsiteList = {
 
         }
 
+        /*
+         * Clear current list safely.
+         */
+        this.container.replaceChildren();
+
         if (websites.length === 0) {
 
-            this.container.innerHTML = `
+            const emptyMessage =
+                document.createElement("p");
 
-                <p class="empty">
-                    No matching websites found.
-                </p>
+            emptyMessage.className =
+                "empty";
 
-            `;
+            emptyMessage.textContent =
+                "No matching websites found.";
+
+            this.container.appendChild(
+                emptyMessage
+            );
 
             return;
 
         }
-
-        this.container.innerHTML = "";
 
         for (const site of websites) {
 
@@ -61,63 +69,133 @@ const WebsiteList = {
                     site.hostname
                 );
 
+            /*
+             * Website card
+             */
             const card =
                 document.createElement("div");
 
             card.className =
                 "website-card";
 
-            card.innerHTML = `
+            /*
+             * Website information
+             */
+            const info =
+                document.createElement("div");
 
-                <div>
+            const hostname =
+                document.createElement("strong");
 
-                    <strong>
+            hostname.textContent =
+                site.hostname;
 
-                        ${site.hostname}
+            const status =
+                document.createElement("div");
 
-                    </strong>
+            status.className =
+                "website-status";
 
-                    <div class="website-status">
+            status.textContent =
+                enabled
+                    ? "Enabled"
+                    : "Disabled";
 
-                        ${enabled ? "Enabled" : "Disabled"}
+            info.appendChild(hostname);
+            info.appendChild(status);
 
-                    </div>
+            /*
+             * Actions
+             */
+            const actions =
+                document.createElement("div");
 
-                </div>
+            actions.className =
+                "website-actions";
 
-                <div class="website-actions">
+            /*
+             * Toggle
+             */
+            const switchLabel =
+                document.createElement("label");
 
-                    <label class="switch">
+            switchLabel.className =
+                "switch";
 
-                        <input
-                            type="checkbox"
-                            class="toggle-switch"
-                            data-host="${site.hostname}"
-                            ${enabled ? "checked" : ""}>
+            const toggle =
+                document.createElement("input");
 
-                        <span class="slider"></span>
+            toggle.type =
+                "checkbox";
 
-                    </label>
+            toggle.className =
+                "toggle-switch";
 
-                    <button
-                        class="edit-button"
-                        data-host="${site.hostname}">
+            toggle.dataset.host =
+                site.hostname;
 
-                        Edit
+            toggle.checked =
+                enabled;
 
-                    </button>
+            const slider =
+                document.createElement("span");
 
-                    <button
-                        class="delete-button"
-                        data-host="${site.hostname}">
+            slider.className =
+                "slider";
 
-                        Delete
+            switchLabel.appendChild(toggle);
+            switchLabel.appendChild(slider);
 
-                    </button>
+            /*
+             * Edit button
+             */
+            const editButton =
+                document.createElement("button");
 
-                </div>
+            editButton.className =
+                "edit-button";
 
-            `;
+            editButton.dataset.host =
+                site.hostname;
+
+            editButton.textContent =
+                "Edit";
+
+            /*
+             * Delete button
+             */
+            const deleteButton =
+                document.createElement("button");
+
+            deleteButton.className =
+                "delete-button";
+
+            deleteButton.dataset.host =
+                site.hostname;
+
+            deleteButton.textContent =
+                "Delete";
+
+            /*
+             * Assemble actions
+             */
+            actions.appendChild(
+                switchLabel
+            );
+
+            actions.appendChild(
+                editButton
+            );
+
+            actions.appendChild(
+                deleteButton
+            );
+
+            /*
+             * Assemble card
+             */
+            card.appendChild(info);
+            card.appendChild(actions);
 
             this.container.appendChild(card);
 
@@ -129,6 +207,9 @@ const WebsiteList = {
 
     bindEvents() {
 
+        /*
+         * Delete
+         */
         document
             .querySelectorAll(".delete-button")
             .forEach(button => {
@@ -169,6 +250,9 @@ const WebsiteList = {
 
             });
 
+        /*
+         * Toggle
+         */
         document
             .querySelectorAll(".toggle-switch")
             .forEach(toggle => {
@@ -200,6 +284,9 @@ const WebsiteList = {
 
             });
 
+        /*
+         * Edit
+         */
         document
             .querySelectorAll(".edit-button")
             .forEach(button => {
